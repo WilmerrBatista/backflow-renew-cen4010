@@ -1,0 +1,58 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+hide methods
+class NoticeDraft {
+  id: identifier
+  source_text: text
+  filename: text
+  provider: text
+  model: text
+  status: pending | approved | rejected
+}
+class FieldCandidate {
+  field: allowlisted name
+  value: text
+  evidence: source excerpt
+}
+class RenewalJob {
+  id: identifier
+  assembly_id: text
+  property_name: text
+  address: text
+  utility: text
+  due_date: date
+  status: JobState
+  version: integer
+  acceptance_reference: text
+  invoice_reference: text
+  paid: boolean
+  next_due_date: date
+}
+class TestAttempt {
+  tested_date: date
+  result: pass | fail
+  report_reference: text
+  actor: text
+}
+class AuditEvent {
+  timestamp: UTC time
+  actor: text
+  action: text
+  details: structured value
+}
+NoticeDraft "1" *-- "0..5" FieldCandidate : proposes
+NoticeDraft "1" -- "0..1" RenewalJob : creates after approval
+RenewalJob "1" *-- "0..*" TestAttempt : retains
+RenewalJob "1" *-- "1..*" AuditEvent : records
+note bottom of RenewalJob
+Unique (assembly_id, due_date)
+Version guards each state update.
+end note
+note bottom of TestAttempt
+Attempts append. Retesting preserves
+the earlier failed result.
+end note
+@enduml

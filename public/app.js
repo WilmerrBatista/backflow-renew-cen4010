@@ -25,7 +25,7 @@ function setNav(name){document.querySelectorAll('[data-nav]').forEach(a=>a.class
 async function refresh(){const [a,b]=await Promise.all([api('/api/jobs'),api('/api/notices')]);jobs=a.jobs;drafts=b.drafts;}
 async function route(){
   const hash=location.hash.slice(1)||'queue';
-  if(busy && hash!=='intake'){location.hash='intake';return;}
+  if(busy){if(hash!=='intake')location.hash='intake';return;}
   try{
     if(hash.startsWith('job/')){setNav('queue');await renderJob(hash.split('/')[1]);}
     else if(hash==='intake'){setNav('intake');await refresh();renderIntake();}
@@ -60,10 +60,10 @@ function renderIntake(){
 async function createDraft(mode){
   const text=$('#source-text').value.trim();if(!text){$('#intake-alert').innerHTML=errorBox('Add notice text before continuing.');return;}
   const filename=$('#notice-file').files[0]?.name||'pasted-notice.txt';
-  busy=true;$('#extract').disabled=true;$('#manual').disabled=true;$('#sample').disabled=true;$('#source-text').readOnly=true;
+  busy=true;$('#extract').disabled=true;$('#manual').disabled=true;$('#sample').disabled=true;$('#notice-file').disabled=true;$('#source-text').readOnly=true;if($('#resume-draft'))$('#resume-draft').disabled=true;
   $('#intake-alert').innerHTML=`<div class="notice" role="status"><span class="busy"></span> ${mode==='extract'?'The local model is reading the notice. This page will show its suggestions when it finishes.':'Saving a manual review draft…'}</div>`;
   try{const data=await api('/api/notices/'+mode,{text,filename});activeDraft=data.draft;await refresh();busy=false;renderIntake();toast(mode==='extract'?'Suggestions ready for your review.':'Manual draft ready. Enter the fields from the source.');}
-  catch(err){busy=false;$('#intake-alert').innerHTML=errorBox(err.message+' You can use “Enter fields manually” to continue.');$('#extract').disabled=false;$('#manual').disabled=false;$('#sample').disabled=false;$('#source-text').readOnly=false;}
+  catch(err){busy=false;$('#intake-alert').innerHTML=errorBox(err.message+' You can use “Enter fields manually” to continue.');$('#extract').disabled=false;$('#manual').disabled=false;$('#sample').disabled=false;$('#notice-file').disabled=false;$('#source-text').readOnly=false;if($('#resume-draft'))$('#resume-draft').disabled=false;}
 }
 function renderReview(){
   const panel=$('#review-panel');

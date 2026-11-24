@@ -1,0 +1,31 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam componentStyle uml2
+top to bottom direction
+actor "Local operator" as Person
+component "Browser\nworkbench" as UI
+interface "JSON HTTP API" as API
+package "Python application on 127.0.0.1" {
+  component "HTTP\ncontroller" as HTTP
+  component "Notice intake\nand review" as Intake
+  component "Workflow\nservice" as Workflow
+  component "Closeout\nsummary" as Summary
+  component "Ollama\nadapter" as Adapter
+}
+database "SQLite\ndrafts, jobs, audit" as DB
+component "Ollama\nlocal language model" as Model <<external>>
+Person --> UI : acts
+UI --> API : requests
+API - HTTP
+HTTP ..> Intake : calls
+HTTP ..> Workflow : calls
+HTTP ..> Summary : reads
+Intake ..> Adapter : candidates
+Adapter ..> Model : loopback JSON
+Intake ..> DB : source + draft
+Workflow ..> DB : state + audit
+Summary ..> DB : records
+@enduml

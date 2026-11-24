@@ -1,0 +1,19 @@
+Backflow Renew closeout summary
+Synthetic-data educational prototype
+Property: Cypress Grove Plaza
+Address: 1840 Cypress Grove Lane, Seabrook, FL 33401
+Utility: Seabrook Utility District
+Assembly: SYN-CG-204
+Current due date: 2026-12-18
+Status: Closed
+Notice reviewed by: Demo operator
+Test attempts: 2
+Test 2026-12-01: fail, report SYN-TEST-FAIL-204
+Test 2026-12-02: pass, report SYN-TEST-PASS-204
+Submission receipt: SYN-UTILITY-SUB-204
+Utility acceptance: SYN-UTILITY-ACCEPT-204
+Invoice: SYN-INVOICE-204
+Next due date: 2027-12-18
+Payment recorded: Yes
+Outstanding: None in prototype workflow
+Recorded references are user-entered evidence. No external utility, tester credential or payment system verification occurs.

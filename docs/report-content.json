@@ -1,0 +1,685 @@
+[
+  {
+    "title": "Backflow Renew Final Solution Design Report",
+    "elements": [
+      {
+        "type": "p",
+        "text": "Wilmer Batista<br/>CEN4010 Principles of Software Engineering<br/>November 24 2026"
+      },
+      {
+        "type": "h",
+        "text": "Implemented prototype"
+      },
+      {
+        "type": "p",
+        "text": "Backflow Renew is a local web prototype for recording a recurring backflow service job from a renewal notice through testing, utility acceptance and paid closeout. An operator reviews any AI suggestions before creating a job. Server rules control each later status change and retain the evidence supplied with it."
+      },
+      {
+        "type": "p",
+        "text": "This final version narrows the earlier Assignment 2 proposal to a demonstrable workflow. It uses Python, SQLite and a browser interface. A local Ollama language model can suggest five notice fields. Manual intake remains available when the model is missing or its response fails validation."
+      },
+      {
+        "type": "h",
+        "text": "Project evidence"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Evidence",
+          "Location"
+        ],
+        "rows": [
+          [
+            "Source repository private",
+            "https://github.com/WilmerrBatista/backflow-renew-cen4010"
+          ],
+          [
+            "Running application",
+            "http://127.0.0.1:8765"
+          ],
+          [
+            "Reproducible local entry",
+            "python server.py --seed, then open http://127.0.0.1:8765"
+          ],
+          [
+            "Automated validation",
+            "24 tests. Recorded result: 24 passed, 0 failures, 0 errors. See repository validation evidence."
+          ],
+          [
+            "Design sources",
+            "docs/diagrams/*.puml and their rendered SVG and PNG files"
+          ],
+          [
+            "Final presentation",
+            "https://chatgpt.com/space/page_8a7913e52ce48191b0183ed07a271ac5"
+          ]
+        ],
+        "widths": [
+          0.27,
+          0.73
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The reviewer needs access to the private source repository and saved presentation. The local application link opens on the machine running the server; the setup command makes that demonstration reproducible."
+      },
+      {
+        "type": "h",
+        "text": "Scope and evidence limits"
+      },
+      {
+        "type": "p",
+        "text": "The application uses synthetic notices and sample references. It does not verify utility acceptance, tester credentials, physical test readings or a payment with an outside service. Entered references represent the operator's record of those events. No target-business interview, field pilot or measured business saving is claimed."
+      },
+      {
+        "type": "p",
+        "text": "The report separates the course's canonical architecture roles from the deployment structure, and uses UML component, class, sequence and state diagrams to describe the implemented design. The sequence diagram supplies the behavior representation requested in the Assignment 2 feedback. [1-4]"
+      }
+    ]
+  },
+  {
+    "title": "Problem and revised scope",
+    "elements": [
+      {
+        "type": "p",
+        "text": "The Assignment 2 proposal selected Catoe & Son Plumbing as a prospective target for recurring backflow office work. Its motivating hypothesis was that renewal sources, appointments, test results, utility responses and billing references may be difficult to follow when they are held in separate places. That hypothesis still requires discussion with the business. This implementation demonstrates the proposed flow without claiming knowledge of that company's internal records or its endorsement. [1]"
+      },
+      {
+        "type": "h",
+        "text": "People and authority"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Participant",
+          "Role in the prototype"
+        ],
+        "rows": [
+          [
+            "Local operator",
+            "Reviews notices, enters names and evidence, and chooses permitted actions. One person can demonstrate every step."
+          ],
+          [
+            "Tester",
+            "Supplies the actual test outcome and report reference. The prototype stores the entered record and retains failures and retests."
+          ],
+          [
+            "Water utility",
+            "Remains outside the system. The operator records separate submission and acceptance references."
+          ],
+          [
+            "Business manager",
+            "Would govern deployment, permissions and business rules before a real pilot. This prototype does not authenticate a manager role."
+          ]
+        ],
+        "widths": [
+          0.24,
+          0.76
+        ]
+      },
+      {
+        "type": "h",
+        "text": "Changes from Assignment 2"
+      },
+      {
+        "type": "p",
+        "text": "The earlier proposal marked a broad set of features as mandatory. The final implementation intentionally reduces that set. It stores one job per assembly and due date rather than implementing a full customer, property and asset registry. It has no credential or gauge-calibration module, so its first job status is Reviewed rather than Ready. Scheduling alone therefore makes no claim about readiness to perform a physical test."
+      },
+      {
+        "type": "p",
+        "text": "The job workflow preserves distinct test, submission, acceptance and payment milestones. It supports a failed test followed by a new scheduled attempt. The paid closeout path requires a later next due date. Report correction versions, unpaid or nonbillable closeout, reopening a closed job, accounting metrics, automated reminders and staff permissions remain outside this slice."
+      },
+      {
+        "type": "p",
+        "text": "AI intake accepts pasted text or a plain text notice, rather than the proposed PDF and image OCR pipeline. Its source record and quoted evidence are retained for review. A deterministic summary composes stored facts; it does not ask a model to decide whether a job can close."
+      }
+    ]
+  },
+  {
+    "title": "Prototype requirements and traceability",
+    "elements": [
+      {
+        "type": "p",
+        "text": "The following requirements define the implemented slice. Their identifiers are local to this final prototype. The last column identifies the related Assignment 2 baseline; it does not imply that every part of that earlier requirement has been implemented. [1]"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "ID",
+          "Required behavior",
+          "Evidence",
+          "A2"
+        ],
+        "rows": [
+          [
+            "P01",
+            "Retain source text and create a pending draft through AI or manual intake.",
+            "Intake API and source shown in review.",
+            "FR01,09"
+          ],
+          [
+            "P02",
+            "Keep model output separate from jobs until an operator confirms review and valid fields.",
+            "No job before approval; required-field/date tests.",
+            "FR09"
+          ],
+          [
+            "P03",
+            "Prevent another job for the same normalized assembly identifier and due date.",
+            "Unique database key and duplicate 409 test.",
+            "FR01"
+          ],
+          [
+            "P04",
+            "Show a job queue with status, due date and available next action.",
+            "Browser queue and job details.",
+            "FR02 partial"
+          ],
+          [
+            "P05",
+            "Allow only defined state transitions with required evidence and valid test chronology.",
+            "Transition guards, chronology and normal-path tests.",
+            "FR04-07"
+          ],
+          [
+            "P06",
+            "Retain a failed test when a later passing retest is recorded.",
+            "Append-only attempt list and audit tests.",
+            "FR04"
+          ],
+          [
+            "P07",
+            "Record utility submission and acceptance separately.",
+            "Submit then accept actions; close blocked earlier.",
+            "FR05"
+          ],
+          [
+            "P08",
+            "Close only an accepted job with invoice reference, recorded payment and later next due date.",
+            "Closeout positive and negative cases.",
+            "FR06-07"
+          ],
+          [
+            "P09",
+            "Reject stale updates and commit each accepted state change with an audit event.",
+            "Version-conflict and persistence tests.",
+            "NFR03-04"
+          ],
+          [
+            "P10",
+            "Export the evidence, attempts, outstanding work and audit as a closeout summary.",
+            "Summary API and browser download.",
+            "FR10 partial"
+          ]
+        ],
+        "widths": [
+          0.08,
+          0.46,
+          0.33,
+          0.13
+        ]
+      },
+      {
+        "type": "h",
+        "text": "Quality requirements for this slice"
+      },
+      {
+        "type": "p",
+        "text": "Local controls bound JSON input, validate types and dates, reject cross-origin mutations and keep SQLite outside public/. SQL uses parameters. Test dates cannot precede appointments; retest dates cannot precede retained attempts. Version checks reject stale updates, and database state survives restarts. These controls support a local demo. They do not satisfy A2 production identity and privacy requirements."
+      },
+      {
+        "type": "p",
+        "text": "The A2 load, restore, usability and business-value targets remain unmeasured. Passing software tests provides no evidence of better business performance."
+      }
+    ]
+  },
+  {
+    "title": "Canonical architecture alignment",
+    "elements": [
+      {
+        "type": "p",
+        "text": "The primary course model is Architecture 6, Case and Workflow Intelligence. The implemented application registers a case, retains its status, permits controlled steps and produces an outcome history. Architecture 1, Document Intelligence, supplies the intake and human-review pattern. The implementation is a bounded adaptation of those roles, rather than a complete implementation of both pipelines. [3]"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Canonical role",
+          "Implemented responsibility and boundary"
+        ],
+        "rows": [
+          [
+            "Case Intake Service",
+            "Notice registration and reviewed job creation."
+          ],
+          [
+            "Case Record + State Store",
+            "SQLite jobs and drafts retain identity, due date, status and version."
+          ],
+          [
+            "Workflow Orchestrator",
+            "RenewalService.transition applies explicit state and evidence guards. It does not generate next actions with GenAI."
+          ],
+          [
+            "Task + Queue Service",
+            "Browser queue and status-specific actions. Separate owned task records and automated handoffs are deferred."
+          ],
+          [
+            "Deadline + SLA Monitor",
+            "Due-date visibility and computed queue indicators only. Scheduled monitoring, notifications and SLA escalation are deferred."
+          ],
+          [
+            "Human Workbench",
+            "Source comparison, correction, approval, rejection and explicit workflow forms."
+          ],
+          [
+            "Outcome + Audit Record",
+            "Retained test attempts, user-entered external references, audit events and deterministic summary."
+          ]
+        ],
+        "widths": [
+          0.34,
+          0.66
+        ]
+      },
+      {
+        "type": "h",
+        "text": "Document Intelligence subset"
+      },
+      {
+        "type": "p",
+        "text": "Notice text and filename provide the source registration. The Ollama adapter proposes allowlisted fields with supporting quotations. A pending draft holds candidates, and the workbench supports a human decision. The prototype has no reusable knowledge index and no GenAI Report Service. Its closeout summary reads approved records directly. This distinction prevents the summary from being described as a model-generated fact or approval."
+      },
+      {
+        "type": "h",
+        "text": "Deployment decision"
+      },
+      {
+        "type": "p",
+        "text": "A modular monolith keeps the local application in one deployable process with a single database transaction for a job update and its audit. The browser, HTTP adapter, domain service and AI adapter remain distinct responsibilities. Microservices would add network and deployment failures without a demonstrated scale requirement. Ollama remains a separate local process because model execution has a different lifecycle and resource cost."
+      }
+    ]
+  },
+  {
+    "title": "UML component model",
+    "elements": [
+      {
+        "type": "image",
+        "path": "diagrams/component.png",
+        "max_height": 505
+      },
+      {
+        "type": "caption",
+        "text": "Figure 1. Implemented components and dependencies. Dashed arrows indicate dependencies. The lollipop denotes the JSON HTTP interface."
+      },
+      {
+        "type": "p",
+        "text": "The browser calls the HTTP controller. The controller delegates to the domain service for intake, workflow and summary responsibilities. In code, those service responsibilities share RenewalService in backflow/domain.py. The diagram separates responsibilities without claiming separate deployed services."
+      },
+      {
+        "type": "p",
+        "text": "backflow/http.py provides routing and HTTP controls. backflow/ai.py holds the local Ollama adapter. server.py is the entry point. All operational writes pass through the domain service. Model responses cannot call workflow actions or write a job directly."
+      }
+    ]
+  },
+  {
+    "title": "UML information model",
+    "elements": [
+      {
+        "type": "image",
+        "path": "diagrams/domain.png",
+        "max_height": 460
+      },
+      {
+        "type": "caption",
+        "text": "Figure 2. Logical domain classes with multiplicities and composition. Candidate values and test attempts are stored inside JSON payloads rather than in separate SQL tables."
+      },
+      {
+        "type": "p",
+        "text": "The physical schema has drafts, jobs and events tables. The job table stores indexed identity, status and version columns alongside its JSON payload. The unique key uses a case-folded assembly identifier and the due date. Each approved draft creates at most one job, while rejected drafts create none."
+      },
+      {
+        "type": "p",
+        "text": "Approval records the reviewer and the difference between suggested and approved values. Each workflow command appends an event with actor, UTC timestamp and relevant values. Test attempts append to the job payload and remain in its history. Actor names are self-entered labels; the local prototype does not prove a person's identity or provide tamper-evident audit storage."
+      }
+    ]
+  },
+  {
+    "title": "UML notice intake sequence",
+    "elements": [
+      {
+        "type": "image",
+        "path": "diagrams/intake-sequence.png",
+        "max_height": 535
+      },
+      {
+        "type": "caption",
+        "text": "Figure 3. Messages, returns and alternative paths for AI intake, manual fallback and human approval."
+      },
+      {
+        "type": "p",
+        "text": "The application validates model output before retaining candidates. The operator still compares all fields with the source. Approval validates the corrected data, then creates the job and approval event in one transaction. A duplicate response creates no second job. A rejected draft remains available with its review decision."
+      }
+    ]
+  },
+  {
+    "title": "UML job lifecycle",
+    "elements": [
+      {
+        "type": "image",
+        "path": "diagrams/job-state.png",
+        "max_height": 550
+      },
+      {
+        "type": "caption",
+        "text": "Figure 4. Job states and transitions with selected guards in brackets. All commands require an actor and current version. Date validation also prevents backward test chronology."
+      },
+      {
+        "type": "p",
+        "text": "A failed attempt returns the case to Needs retest, preserving the failed result. The operator must schedule and record a passing attempt before submission. Submitted and Accepted remain distinct. Closed is terminal in this version; later utility corrections and reopening require a future extension."
+      }
+    ]
+  },
+  {
+    "title": "Implementation and AI controls",
+    "elements": [
+      {
+        "type": "h",
+        "text": "HTTP and storage contracts"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Contract",
+          "Behavior"
+        ],
+        "rows": [
+          [
+            "GET /api/jobs and /api/jobs/{id}",
+            "Return the queue or current job with history."
+          ],
+          [
+            "POST /api/notices/extract or /manual",
+            "Create a pending draft. AI path requires an available configured local model."
+          ],
+          [
+            "POST /api/notices/{id}/approve or /reject",
+            "Apply one human review decision. Approval requires reviewed=true, valid fields and reviewer."
+          ],
+          [
+            "POST /api/jobs/{id}/transition",
+            "Validate action, current state, evidence, actor and version; append audit atomically."
+          ],
+          [
+            "GET /api/jobs/{id}/summary",
+            "Return stored evidence and outstanding steps as JSON and text."
+          ]
+        ],
+        "widths": [
+          0.41,
+          0.59
+        ]
+      },
+      {
+        "type": "p",
+        "text": "A mutation with the wrong job version returns HTTP 409. Another tab must refresh before resubmitting an action. Invalid dates and missing fields return HTTP 400. A model outage returns HTTP 503 and a malformed response returns HTTP 502. Manual intake is an explicit alternative and is labeled manual."
+      },
+      {
+        "type": "h",
+        "text": "Restricted model role"
+      },
+      {
+        "type": "p",
+        "text": "The configured provider is local Ollama with qwen3-vl:8b. Only property name, address, utility, assembly identifier and due date are accepted as candidate fields. The prompt treats notice contents as untrusted data and requests exact copied values and supporting quotations. No tools are available to the model."
+      },
+      {
+        "type": "p",
+        "text": "The adapter checks each quotation against the original source and checks that the suggested value occurs in that quotation, using normalized whitespace and case for comparison. Unsupported suggestions are removed and generate warnings. This check establishes textual support, not semantic correctness. A malicious notice could still contain misleading facts, so review remains necessary."
+      },
+      {
+        "type": "p",
+        "text": "Dates stay as copied text until the reviewer supplies an ISO date for approval. The application does not invent a confidence percentage. No model output can record a test outcome, infer acceptance, mark an invoice paid, or close a job. Summary generation is deterministic."
+      },
+      {
+        "type": "h",
+        "text": "Observed live extraction"
+      },
+      {
+        "type": "p",
+        "text": "The real local model matched 15 of 15 expected field outcomes across 3 synthetic notices, including one absent due date and one notice containing hostile instructions. Model call time: 1.427 to 1.919 seconds. The exact retained run and source fixture are listed with the validation evidence. A small synthetic evaluation demonstrates connectivity and controls; it does not estimate production extraction accuracy."
+      }
+    ]
+  },
+  {
+    "title": "Validation and observed behavior",
+    "elements": [
+      {
+        "type": "p",
+        "text": "Validation date: November 24 2026. Environment: Windows, Python standard library application, SQLite and a local Ollama service. Tests isolate persistent state in temporary databases. Model failures and response-validation branches use controlled doubles; the live model run is reported separately."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Check",
+          "Recorded result"
+        ],
+        "rows": [
+          [
+            "Automated test suite",
+            "24 tests; 24 passed, 0 failures, 0 errors. Individual test timings are retained in docs/validation-results.json."
+          ],
+          [
+            "Human review and duplication",
+            "Pending drafts create no job. Missing review/fields are rejected. Duplicate assembly and due-date pairs are blocked."
+          ],
+          [
+            "Normal lifecycle",
+            "Reviewed, Scheduled, Tested, Submitted, Accepted and Closed are exercised in order with their required evidence."
+          ],
+          [
+            "Failure and stale writes",
+            "A failure remains in the attempt history after retest. Invalid transitions, backward test chronology and stale versions are rejected."
+          ],
+          [
+            "AI response controls",
+            "Unavailable provider, malformed response, incorrect field types and unsupported source evidence are checked."
+          ],
+          [
+            "HTTP and persistence",
+            "Input/host/origin/path controls and persistent state are covered by the recorded tests."
+          ],
+          [
+            "Browser workflow",
+            "Completed AI intake, human approval, failed test and passing retest, submission, separate acceptance and paid closeout. Closed version 8 persisted after reload. Source edits cleared old candidates; an oversized import was rejected, manual draft rejection worked and queue search/status filtering returned the expected case. Summary retained in docs/example-closeout-summary.txt."
+          ],
+          [
+            "Live AI",
+            "The real local model matched 15 of 15 expected field outcomes across 3 synthetic notices, including one absent due date and one notice containing hostile instructions."
+          ]
+        ],
+        "widths": [
+          0.29,
+          0.71
+        ]
+      },
+      {
+        "type": "h",
+        "text": "Interpretation"
+      },
+      {
+        "type": "p",
+        "text": "Passing these checks means the tested prototype paths behaved as expected on the retained fixtures. It does not establish a compliant test result, a verified payment, user adoption or better business performance. It also does not establish the larger A2 five-user load target, backup restore target or five-person usability target."
+      },
+      {
+        "type": "p",
+        "text": "Repository validation records contain the command, environment, assertions and observed results. The automated suite is a different test set from the 24 business scenarios planned in Assignment 2; an equal count would not establish coverage of that original set. The revised requirements on page 3 and docs/requirements-traceability.md identify the smaller implemented slice."
+      }
+    ]
+  },
+  {
+    "title": "Run and demonstrate the prototype",
+    "elements": [
+      {
+        "type": "h",
+        "text": "Reproduce the local application"
+      },
+      {
+        "type": "code",
+        "text": "python server.py --seed\npython -m unittest discover -s tests -v"
+      },
+      {
+        "type": "p",
+        "text": "Run the first command from the repository root with Python 3.11 or later. Open http://127.0.0.1:8765. The seed flag adds synthetic examples only when the database is empty and does not reset existing work. Keep the server terminal open during the demo."
+      },
+      {
+        "type": "p",
+        "text": "For AI intake, start Ollama and install or select qwen3-vl:8b. BACKFLOW_MODEL selects another locally installed compatible model. If model execution is unavailable, demonstrate the labeled manual path and the explicit AI-unavailable behavior."
+      },
+      {
+        "type": "h",
+        "text": "Demonstration path"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Open a sample notice. Request AI suggestions and compare every suggested field with its source quotation.",
+          "Approve a corrected draft. Show that the new job is Reviewed and that a duplicate cycle is rejected.",
+          "Schedule a technician, record a failed result, schedule again and record a passing retest. Show both attempts.",
+          "Record submission, then acceptance. Show that submission alone cannot close the job.",
+          "Record invoice reference, payment and a later next due date. Close the job and download its evidence summary."
+        ]
+      },
+      {
+        "type": "image",
+        "path": "screenshots/intake.jpg",
+        "max_height": 190
+      },
+      {
+        "type": "caption",
+        "text": "Figure 5. AI intake captured in the browser using synthetic records. The completed case and downloaded summary are retained in docs/screenshots/closeout.jpg and docs/example-closeout-summary.txt."
+      }
+    ]
+  },
+  {
+    "title": "Limitations and AI assistance",
+    "elements": [
+      {
+        "type": "h",
+        "text": "Operational limitations"
+      },
+      {
+        "type": "p",
+        "text": "This is a single-operator local demonstration. There is no sign-in, staff role enforcement, tenant separation or independent verification of actor identity. It must remain on loopback and use synthetic records. The local database and exported files require normal operating-system protection. A production deployment needs authenticated roles, access controls, transport security, a retention policy and a recovery process."
+      },
+      {
+        "type": "p",
+        "text": "The design omits credential and gauge readiness, OCR, immutable report correction versions, automated deadline monitoring, separate task ownership, unpaid and nonbillable closure, closed-job reopening, a full customer/property registry, accounting integrations and economic reporting. Those A2 items remain deferred. No target-business response, workflow observation, operational savings or willingness to pay has been established."
+      },
+      {
+        "type": "h",
+        "text": "Material AI assistance"
+      },
+      {
+        "type": "p",
+        "text": "OpenAI Codex generated substantial portions of the implementation, test code, diagrams, documentation and presentation materials. It also inspected supplied course documents, proposed the narrowed scope and ran automated checks. The application separately uses the configured Ollama model for optional notice candidate extraction. These are different uses of AI and are recorded separately in the repository assistance log."
+      },
+      {
+        "type": "p",
+        "text": "AI-produced suggestions were revised to use the course's canonical roles, add standard UML behavior representation, preserve submission versus acceptance, avoid calling unverified work Ready, and retain failed test attempts. Automated checks and model-response validation provide technical evidence. They do not show that the student has personally understood or approved every generated element."
+      },
+      {
+        "type": "p",
+        "text": "Before submitting or presenting, Wilmer Batista must review the running workflow and retained results, verify the report against the source, and be able to explain the state guards, canonical mapping, model boundary and omitted features. The project does not represent an independent student code review or business stakeholder validation as completed."
+      },
+      {
+        "type": "h",
+        "text": "Next engineering work"
+      },
+      {
+        "type": "p",
+        "text": "A real pilot should begin with stakeholder discovery and an audit of existing tools. Only then should it add identity and role checks, readiness rules, utility correction handling and restore validation. A representative notice set and actual operator sessions are needed before estimating AI accuracy or office-time improvement."
+      }
+    ]
+  },
+  {
+    "title": "References and evidence index",
+    "elements": [
+      {
+        "type": "p",
+        "text": "[1] Wilmer Batista. Backflow Renew Solution Architecture and Design. CEN4010 Assignment 2, October 10 2026. Supplied report, including scope, FR-01 through FR-10, NFR-01 through NFR-10 and the proposed validation plan. The latest supplied copy is the baseline for this revision."
+      },
+      {
+        "type": "p",
+        "text": "[2] Florida Atlantic University CEN4010. Final Project instructions. Supplied five-page PDF. Deliverables include the updated solution design report, GitHub source, running prototype and final presentation/portfolio evidence."
+      },
+      {
+        "type": "p",
+        "text": "[3] CEN4010. Guide to Canonical Architectures for Agentic AI Pipelines. Architectures 1 and 6. Accessed November 24 2026. https://docs.google.com/document/d/1YPvpd1zmoCBtUJF3rHOzhIo6IFO-DXEguBZGuORa8NY/edit"
+      },
+      {
+        "type": "p",
+        "text": "[4] Object Management Group. Unified Modeling Language specification, version 2.5.1. Used as the structural and behavioral modeling reference. https://www.omg.org/spec/UML/2.5.1"
+      },
+      {
+        "type": "p",
+        "text": "[5] PlantUML. Component Diagram and Sequence Diagram documentation. Used to author the editable diagram sources and generate the rendered figures. https://plantuml.com/component-diagram and https://plantuml.com/sequence-diagram"
+      },
+      {
+        "type": "h",
+        "text": "Repository evidence index"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Location",
+          "Purpose"
+        ],
+        "rows": [
+          [
+            "server.py and backflow/",
+            "Entry point, domain rules, HTTP adapter, local model adapter and SQLite persistence."
+          ],
+          [
+            "public/",
+            "Browser interface and operator workflow."
+          ],
+          [
+            "tests/ and validation evidence",
+            "Automated assertions and actual run output. Live AI results are identified separately."
+          ],
+          [
+            "docs/requirements-traceability.md",
+            "Exact code/test mapping for the revised P01-P10 requirements."
+          ],
+          [
+            "docs/example-closeout-summary.txt",
+            "Downloaded Closed example with both test attempts, utility references, recorded payment and next due date."
+          ],
+          [
+            "samples/",
+            "Synthetic notices for intake and demonstration."
+          ],
+          [
+            "docs/diagrams/",
+            "Editable UML source plus SVG and PNG renderings for Figures 1-4."
+          ],
+          [
+            "docs/Final_Report.html",
+            "Editable report content using the same sections as this PDF."
+          ],
+          [
+            "README and contribution guidance",
+            "Prerequisites, setup, demonstration, tests and current limitations."
+          ]
+        ],
+        "widths": [
+          0.37,
+          0.63
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The earlier concept demo mentioned in Assignment 2 is background material. It is not used as evidence that this implementation passed its tests or has been deployed for a business. Course grading is determined by the instructor's current rubric; this report makes no claim of a predicted grade."
+      }
+    ]
+  }
+]

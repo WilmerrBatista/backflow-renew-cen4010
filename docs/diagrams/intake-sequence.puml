@@ -1,0 +1,36 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+hide footbox
+actor Operator
+control "Application" as API
+participant "Local Ollama" as AI
+database "SQLite" as DB
+Operator -> API : extract notice(text)
+API -> AI : extract allowed fields\nwith source excerpts
+activate AI
+AI --> API : candidate JSON
+deactivate AI
+alt model unavailable or malformed response
+  API --> Operator : error; offer manual intake
+  Operator -> API : create manual draft(text)
+else usable response
+  API -> API : validate fields and excerpts
+end
+API -> DB : store pending draft + source
+DB --> API : draft identifier
+API --> Operator : candidates, warnings, evidence
+Operator -> Operator : compare with source\nand correct fields
+Operator -> API : approve(fields, reviewer, reviewed=true)
+API -> API : validate required fields + date
+API -> DB : begin; check unique cycle
+alt duplicate assembly and due date
+  DB --> API : unique constraint conflict
+  API --> Operator : 409 duplicate; no second job
+else new cycle
+  API -> DB : job + audit; commit
+  API --> Operator : Reviewed job + version
+end
+@enduml

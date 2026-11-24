@@ -1,0 +1,23 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+hide empty description
+state "Reviewed" as Reviewed
+state "Scheduled" as Scheduled
+state "Needs retest" as Retest
+state "Tested" as Tested
+state "Submitted" as Submitted
+state "Accepted" as Accepted
+state "Closed" as Closed
+[*] --> Reviewed : approve\n[reviewed fields valid]
+Reviewed --> Scheduled : schedule\n[date and technician]
+Scheduled --> Retest : record_test\n[fail and reportRef]
+Retest --> Scheduled : schedule\n[date and technician]
+Scheduled --> Tested : record_test\n[pass and reportRef]
+Tested --> Submitted : submit\n[utility receipt]
+Submitted --> Accepted : accept\n[acceptance reference]
+Accepted --> Closed : close [invoiceRef and paid\nand nextDue > due]
+Closed --> [*]
+@enduml
