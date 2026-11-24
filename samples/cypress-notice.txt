@@ -1,0 +1,12 @@
+SYNTHETIC EXAMPLE - FOR CLASSROOM DEMONSTRATION ONLY
+Demo Water Authority
+Annual Backflow Renewal Notice
+
+Property: Cypress Court Demo
+Address: 120 Example Lane, Demo City, FL
+Utility: Demo Water Authority
+Assembly ID: SYN-A100
+Due date: 2026-12-15
+
+Arrange for a backflow test and retain the report. This fictional notice does
+not represent an actual utility, property, service address, or obligation.
