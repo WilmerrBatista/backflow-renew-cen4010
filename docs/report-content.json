@@ -30,7 +30,7 @@
         ],
         "rows": [
           [
-            "Source repository private",
+            "Public source repository",
             "https://github.com/WilmerrBatista/backflow-renew-cen4010"
           ],
           [
@@ -57,7 +57,7 @@
       },
       {
         "type": "p",
-        "text": "The private repository contains the source and local setup instructions. The reviewer needs repository access and can run the app on their own computer. This written PDF follows the live course instructions; no slide presentation is included. [2,8]"
+        "text": "The public repository contains the source and local setup instructions. The reviewer can open it without an invitation and run the app on their own computer. This written PDF follows the live course instructions; no slide presentation is included. [2,8]"
       },
       {
         "type": "h",
@@ -732,7 +732,7 @@
       },
       {
         "type": "p",
-        "text": "I remain responsible for reading the final report, checking it against the source and explaining the design. That review includes the state rules, architecture mapping, model boundary, results and unfinished features. It cannot be replaced by an automated check, and this report does not record it as completed."
+        "text": "I completed a read-through of this report before submission. I remain responsible for its explanations and for checking the design against the code. That includes the state rules, architecture mapping, model boundary, results and unfinished features. A personal read-through does not replace stakeholder feedback or independent testing."
       },
       {
         "type": "h",
@@ -772,7 +772,7 @@
           [
             "Documentation (30)",
             "Canonical role/status views, separate UML structure and behavior, all 20 A2 dispositions, P01-P10 traceability and assistance record.",
-            "Student must review the written report and running prototype, explain each claim and confirm instructor access and current submission requirements."
+            "The student remains responsible for explaining the design and code. A personal read-through does not establish a stakeholder review or independent usability validation."
           ],
           [
             "Technical (30)",

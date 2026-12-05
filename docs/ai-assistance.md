@@ -35,9 +35,9 @@ On December 5, 2026, Codex reviewed the newly supplied Assignment 1/2 reports, g
 
 Codex then built the matching 10-slide editable PowerPoint because the earlier saved Slides deck could not open an editing session. It rendered every slide, corrected diagram text spacing and verified the saved native notes, source sections, editable tables, font policy and successful re-import. These are authoring checks, not a claim that the student reviewed the deck or that it was executed in native PowerPoint. The slide diagrams simplify the full report views; speaker notes identify the complete figures and omitted alternative branches.
 
-That slide-based handoff was subsequently rejected as a submission artifact. After the student restored FAU browser access, Codex read the live final-project document and Canvas assignment on December 5. The live document explicitly prohibits slide presentations, unlike the earlier PDF preparation baseline. Codex's earlier advice to upload a PowerPoint was incorrect. The current repository/package removes the slide file, replaces its notes with `DEMO_GUIDE.md`, follows the required written-report headings and moves the architecture diagrams immediately after the problem scenario. The earlier slide draft remains only in private preparation history. No slide presentation is part of the current submission.
+That slide-based handoff was subsequently rejected as a submission artifact. After the student restored FAU browser access, Codex read the live final-project document and Canvas assignment on December 5. The live document explicitly prohibits slide presentations, unlike the earlier PDF preparation baseline. Codex's earlier advice to upload a PowerPoint was incorrect. The current repository/package removes the slide file, replaces its notes with `DEMO_GUIDE.md`, follows the required written-report headings and moves the architecture diagrams immediately after the problem scenario. The earlier slide draft remains in the repository's preparation history. No slide presentation is part of the current submission.
 
-The following review requires the student and has not been represented as completed by Codex:
+At that stage, the following student review had not been recorded as completed by Codex:
 
 - Run the full demo and inspect a failed test followed by a passing retest.
 - Explain why human review separates draft candidates from a job.
@@ -52,3 +52,9 @@ No business endorsement, field result, collected revenue, production integration
 ## Plain-language report revision
 
 On December 5, Codex edited the final report at the student's request for shorter sentences, familiar wording and a consistent first-person account of the project scope and AI assistance. The revision preserves required section headings, architecture mappings, requirement statuses, dated test results and limitations. It does not claim that the student performed a personal read-through or that stakeholder validation occurred. Raw validation records and application code were not changed. The PDF and HTML were regenerated from the revised JSON source and checked separately.
+
+## Reported read-through and public course access
+
+Before upload on December 5, the student stated that the read-through was complete and authorized uploading the report. This is a record of that statement, not an independent assessment of understanding, a new student test run or stakeholder feedback.
+
+The student also authorized making the course project accessible to the professor. The live course instructions do not require a private repository. Codex inspected the current file set and six-commit history for credential patterns, environment files and local databases. No matches were found in the checked text/documents; diagrams and screenshots use synthetic project data. This check is not a guarantee that any scanner can find every possible secret. After the student completed GitHub email verification, Codex changed only this CEN4010 repository to public and verified anonymous access. The report and README were updated to match. The separate voice-bot challenge was not changed.
