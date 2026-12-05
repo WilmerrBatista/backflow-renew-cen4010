@@ -12,11 +12,11 @@
       },
       {
         "type": "p",
-        "text": "Backflow Renew is a local web prototype for recording a recurring backflow service job from a renewal notice through testing, utility acceptance and paid closeout. An operator reviews any AI suggestions before creating a job. Server rules control each later status change and retain the evidence supplied with it."
+        "text": "Backflow Renew is my local web prototype for following a backflow service job from a renewal notice to paid closeout. The operator checks any AI suggestions before creating a job. After that, server rules control which actions are allowed and save the evidence entered at each step."
       },
       {
         "type": "p",
-        "text": "This final version narrows the earlier Assignment 2 proposal to a demonstrable workflow. It uses Python, SQLite and a browser interface. A local Ollama language model can suggest five notice fields. Manual intake remains available when the model is missing or its response fails validation."
+        "text": "For the final project, I focused the larger Assignment 2 proposal on one working flow. The app uses Python, SQLite and a browser interface. A local Ollama model can suggest five fields from a notice. Manual entry is available if the model is unavailable or returns invalid data."
       },
       {
         "type": "h",
@@ -57,7 +57,7 @@
       },
       {
         "type": "p",
-        "text": "The reviewer needs access to the private repository. This submission consists of the written report and runnable source with documented local setup. The local URL opens on the machine running the server. The verified course instructions require a PDF report; slides are excluded from this package. [2,8]"
+        "text": "The private repository contains the source and local setup instructions. The reviewer needs repository access and can run the app on their own computer. This written PDF follows the live course instructions; no slide presentation is included. [2,8]"
       },
       {
         "type": "h",
@@ -65,11 +65,11 @@
       },
       {
         "type": "p",
-        "text": "The application uses synthetic notices and sample references. It does not verify utility acceptance, tester credentials, physical test readings or a payment with an outside service. Entered references represent the operator's record of those events. No target-business interview, field pilot or measured business saving is claimed."
+        "text": "The examples use synthetic notices and sample references. The app records what an operator enters; it does not check a utility decision, tester qualification, physical reading or payment with an outside service. No business interview, field pilot or measured saving has been completed."
       },
       {
         "type": "p",
-        "text": "This revision responds to the Assignment 2 feedback using the supplied canonical guide and grading criteria. Two canonical-role views mark implemented, partial and deferred responsibilities. Separate UML component, class, sequence and state views explain structure and behavior. A complete disposition records every original FR/NFR without treating the narrowed scope as full A2 acceptance. [1-4,6-7]"
+        "text": "This revision addresses the Assignment 2 feedback. Two diagrams map the app to the course's canonical architectures and show the missing parts. Four UML views explain the components, data, intake sequence and job states. The appendix accounts for every original FR/NFR, including unfinished work. [1-4,6-7]"
       }
     ]
   },
@@ -78,7 +78,7 @@
     "elements": [
       {
         "type": "p",
-        "text": "The Assignment 2 proposal selected Catoe & Son Plumbing as a prospective target for recurring backflow office work. Its motivating hypothesis was that renewal sources, appointments, test results, utility responses and billing references may be difficult to follow when they are held in separate places. That hypothesis still requires discussion with the business. This implementation demonstrates the proposed flow without claiming knowledge of that company's internal records or its endorsement. [1]"
+        "text": "Assignment 2 proposed Catoe & Son Plumbing as a possible user. The problem to investigate is how office staff follow renewals when notices, appointments, test results, utility responses and billing references are kept in different places. That is still a hypothesis: there is no documented interview or observation of the company's internal workflow. This prototype demonstrates the proposed process without claiming the business has approved it. [1]"
       },
       {
         "type": "h",
@@ -119,15 +119,15 @@
       },
       {
         "type": "p",
-        "text": "The earlier proposal marked a broad set of features as mandatory. The final implementation intentionally reduces that set. It stores one job per assembly and due date rather than implementing a full customer, property and asset registry. It has no credential or gauge-calibration module, so its first job status is Reviewed rather than Ready. Scheduling alone therefore makes no claim about readiness to perform a physical test."
+        "text": "The final prototype covers less than the original mandatory feature list. It stores one job for each assembly and due date instead of a full customer, property and asset registry. It also has no credential or gauge-calibration module. A new job is therefore called Reviewed, since scheduling it does not establish that a tester is ready or qualified."
       },
       {
         "type": "p",
-        "text": "The job workflow preserves distinct test, submission, acceptance and payment milestones. It supports a failed test followed by a new scheduled attempt. The paid closeout path requires a later next due date. Report correction versions, unpaid or nonbillable closeout, reopening a closed job, accounting metrics, automated reminders and staff permissions remain outside this slice."
+        "text": "Testing, submission, acceptance and payment are separate steps. A failed test can lead to another scheduled attempt, and paid closeout requires a later next due date. Report correction versions, unpaid or nonbillable closeout, reopening, accounting metrics, reminders and staff permissions remain unfinished."
       },
       {
         "type": "p",
-        "text": "AI intake accepts pasted text or a plain text notice, rather than the proposed PDF and image OCR pipeline. Its source record and quoted evidence are retained for review. A deterministic summary composes stored facts; it does not ask a model to decide whether a job can close."
+        "text": "AI intake reads pasted text or a plain text file. PDF and image OCR are deferred. The app saves the source and supporting quotes so the operator can check the suggestions. The closeout summary is assembled from stored facts by ordinary code; the model does not decide whether a job can close."
       }
     ]
   },
@@ -136,7 +136,7 @@
     "elements": [
       {
         "type": "p",
-        "text": "Architecture 6, Case and Workflow Intelligence, is the primary reference. This view uses the course role names and distinguishes the narrower implementation. It is an architectural adaptation with rule-driven workflow, not the complete agentic pipeline. [3]"
+        "text": "Architecture 6, Case and Workflow Intelligence, is the main reference. Figure 1 uses the course role names and marks what this prototype implements. The workflow follows fixed rules rather than the full agentic pipeline in the guide. [3]"
       },
       {
         "type": "image",
@@ -145,15 +145,15 @@
       },
       {
         "type": "caption",
-        "text": "Figure 1. Case and Workflow Intelligence role mapping. Dotted paths show reference capabilities absent from the running app. Role colors describe the local slice, not production readiness."
+        "text": "Figure 1. Case and Workflow Intelligence mapping. Dotted paths mark missing capabilities. Colors describe implementation status, not production readiness."
       },
       {
         "type": "p",
-        "text": "The canonical Workflow Orchestrator uses GenAI to prepare candidate next steps. This prototype instead uses fixed state guards. It also lacks independent owned tasks, scheduled SLA monitoring and automatic escalation. Showing these gaps avoids confusing a similar workflow with full canonical conformance."
+        "text": "In the guide, the Workflow Orchestrator uses GenAI to suggest next steps. Here, fixed state rules determine the available actions. The app also has no separately owned tasks, scheduled deadline monitoring or automatic escalation. These differences are shown in the diagram."
       },
       {
         "type": "p",
-        "text": "All in-app roles share one Python deployment and SQLite database. The canonical view names responsibilities; the component view names code dependencies. docs/architecture.md records each mapping and boundary. Ollama remains a separate local process."
+        "text": "The app runs as one Python process with one SQLite database. The canonical view explains responsibilities; the component view shows how the code depends on other code. docs/architecture.md gives the detailed mapping. Ollama runs as a separate local process."
       }
     ]
   },
@@ -162,7 +162,7 @@
     "elements": [
       {
         "type": "p",
-        "text": "Architecture 1, Document Intelligence, supports the optional intake route. The diagram retains the guide's role names while marking text-only and candidate-store substitutions. Manual entry remains available. [3]"
+        "text": "Architecture 1, Document Intelligence, is the reference for optional AI intake. Figure 2 uses the guide's role names and shows where this app uses text input and a draft store. The operator can also enter a notice manually. [3]"
       },
       {
         "type": "image",
@@ -171,15 +171,15 @@
       },
       {
         "type": "caption",
-        "text": "Figure 2. Document Intelligence subset. The GenAI Report Service is deferred. The separate deterministic summary reads approved job history and is not a substitute claim of generative reporting."
+        "text": "Figure 2. Document Intelligence mapping. PDF/image processing, a knowledge index and the GenAI Report Service are deferred. The separate closeout summary uses fixed code."
       },
       {
         "type": "p",
-        "text": "The source is retained notice text and filename. The Ollama adapter returns five candidate fields and supporting excerpts. A pending draft stores those candidates until a person compares, corrects or rejects them. Textual support checks cannot prove semantic correctness."
+        "text": "The app saves the notice text and filename. The Ollama adapter returns five suggested fields with source excerpts. A draft holds them while the operator checks, corrects or rejects them. Finding a value in the source does not prove it is the right value for that field."
       },
       {
         "type": "p",
-        "text": "There is no original PDF/image repository, reusable knowledge index, authenticated reviewer role or model-written report. The application cannot infer utility acceptance, a test result or payment from model output. Operational transitions require separate explicit commands."
+        "text": "There is no PDF/image repository, reusable knowledge index, authenticated reviewer role or model-written report. Model output cannot record a test result, utility acceptance or payment. Each of those requires a separate operator action."
       }
     ]
   },
@@ -188,7 +188,7 @@
     "elements": [
       {
         "type": "p",
-        "text": "The following requirements define the implemented slice. Their identifiers are local to this final prototype. The last column identifies the related Assignment 2 baseline; it does not imply that every part of that earlier requirement has been implemented. [1]"
+        "text": "P01-P10 describe what this final prototype is required to do. The last column links each item to Assignment 2. A link means the requirements are related; it does not mean the full earlier requirement is finished. [1]"
       },
       {
         "type": "table",
@@ -273,11 +273,11 @@
       },
       {
         "type": "p",
-        "text": "Local controls bound JSON input, validate types and dates, reject cross-origin mutations and keep SQLite outside public/. SQL uses parameters. Test dates cannot precede appointments; retest dates cannot precede retained attempts. Version checks reject stale updates, and database state survives restarts. These controls support a local demo. They do not satisfy A2 production identity and privacy requirements."
+        "text": "The server limits JSON input, checks types and dates, rejects changes from other origins and keeps SQLite outside public/. SQL statements use parameters. A test cannot predate its appointment, and a retest cannot predate an earlier attempt. Version checks block stale changes. Saved state survives a restart. These are local-demo controls; production identity and privacy requirements are still unmet."
       },
       {
         "type": "p",
-        "text": "The A2 load, restore, usability and business-value targets remain unmeasured. Passing software tests provides no evidence of better business performance."
+        "text": "The Assignment 2 load, restore, usability and business-value targets have not been measured. Passing software tests does not show that the app improves business performance."
       }
     ]
   },
@@ -295,11 +295,11 @@
       },
       {
         "type": "p",
-        "text": "The browser calls the HTTP controller. The controller delegates to the domain service for intake, workflow and summary responsibilities. In code, those service responsibilities share RenewalService in backflow/domain.py. The diagram separates responsibilities without claiming separate deployed services."
+        "text": "The browser sends requests to the HTTP controller, which calls the domain service. Intake, workflow and summary rules share RenewalService in backflow/domain.py. Figure 3 separates these responsibilities to explain them; they are not separate deployed services."
       },
       {
         "type": "p",
-        "text": "backflow/http.py provides routing and HTTP controls. backflow/ai.py holds the local Ollama adapter. server.py is the entry point. All operational writes pass through the domain service. Model responses cannot call workflow actions or write a job directly."
+        "text": "server.py starts the app. backflow/http.py handles routes and HTTP checks, while backflow/ai.py calls Ollama. All job changes go through the domain service. The model has no tools for changing a job or advancing its status."
       }
     ]
   },
@@ -317,11 +317,11 @@
       },
       {
         "type": "p",
-        "text": "The physical schema has drafts, jobs and events tables. The job table stores indexed identity, status and version columns alongside its JSON payload. The unique key uses a case-folded assembly identifier and the due date. Each approved draft creates at most one job, while rejected drafts create none."
+        "text": "SQLite has three tables: drafts, jobs and events. The jobs table stores identity, status and version columns alongside a JSON payload. A unique key combines a case-insensitive assembly identifier with its due date. Approving a draft creates at most one job. Rejecting it creates none."
       },
       {
         "type": "p",
-        "text": "Approval records the reviewer and the difference between suggested and approved values. Each workflow command appends an event with actor, UTC timestamp and relevant values. Test attempts append to the job payload and remain in its history. Actor names are self-entered labels; the local prototype does not prove a person's identity or provide tamper-evident audit storage."
+        "text": "Approval saves the reviewer label and any changes to the suggested values. Each later command adds an event with an actor label, time and relevant values. New test attempts are appended, so a later pass does not erase an earlier failure. Names are entered by the operator; they do not prove identity, and the audit storage is not tamper-evident."
       }
     ]
   },
@@ -339,7 +339,7 @@
       },
       {
         "type": "p",
-        "text": "The application validates model output before retaining candidates. The operator still compares all fields with the source. Approval validates the corrected data, then creates the job and approval event in one transaction. A duplicate response creates no second job. A rejected draft remains available with its review decision."
+        "text": "The app checks model output before saving suggestions. The operator then compares every field with the source. Approval checks the corrected fields and saves the job and approval event in one transaction. A duplicate does not create another job. Rejected drafts stay available with the review decision."
       }
     ]
   },
@@ -357,7 +357,7 @@
       },
       {
         "type": "p",
-        "text": "A failed attempt returns the case to Needs retest, preserving the failed result. The operator must schedule and record a passing attempt before submission. Submitted and Accepted remain distinct. Closed is terminal in this version; later utility corrections and reopening require a future extension."
+        "text": "A failed test moves the job to Needs retest and keeps the failed attempt. The operator must schedule another attempt and record a pass before submission. Submitted and Accepted are separate states. Closed is final in this version; handling later utility corrections or reopening a job needs more work."
       }
     ]
   },
@@ -366,7 +366,7 @@
     "elements": [
       {
         "type": "p",
-        "text": "Implementation began with the A2 renewal-to-closeout proposal and reduced it to one local workflow that could be demonstrated with synthetic records. The application separates HTTP handling, domain rules and the optional model adapter. SQLite keeps a job change and its event in one transaction. The narrower P01-P10 requirements define the implemented acceptance slice; the appendix records every original FR/NFR gap."
+        "text": "The implementation turns the larger A2 proposal into one local flow that can be demonstrated with synthetic records. HTTP handling, business rules and the optional model adapter are separate modules. SQLite saves each job change with its event in one transaction. P01-P10 define the final prototype scope; the appendix shows the gaps against the original requirements."
       },
       {
         "type": "table",
@@ -403,7 +403,7 @@
       },
       {
         "type": "p",
-        "text": "Codex provided substantial development and document assistance. Automated checks support the specific behaviors above; they do not establish student understanding, a stakeholder interview, real utility acceptance or measured office-time savings. The student must review the source and explain the work in their own words. See docs/ai-assistance.md and the dated validation records."
+        "text": "I used Codex for substantial development and documentation assistance. The saved checks show specific software behavior. They do not show a stakeholder interview, real utility acceptance, office-time savings or my own understanding. The assistance log and dated validation files make those distinctions explicit."
       }
     ]
   },
@@ -449,7 +449,7 @@
       },
       {
         "type": "p",
-        "text": "A mutation with the wrong job version returns HTTP 409. Another tab must refresh before resubmitting an action. Invalid dates and missing fields return HTTP 400. A model outage returns HTTP 503 and a malformed response returns HTTP 502. Manual intake is an explicit alternative and is labeled manual."
+        "text": "A stale job version returns HTTP 409, so the operator must refresh before trying again. Invalid dates or missing fields return HTTP 400. An unavailable model returns HTTP 503; an invalid model response returns HTTP 502. The operator can switch to the clearly labeled manual entry path."
       },
       {
         "type": "h",
@@ -457,15 +457,15 @@
       },
       {
         "type": "p",
-        "text": "The configured provider is local Ollama with qwen3-vl:8b. Only property name, address, utility, assembly identifier and due date are accepted as candidate fields. The prompt treats notice contents as untrusted data and requests exact copied values and supporting quotations. No tools are available to the model."
+        "text": "The app uses local Ollama with qwen3-vl:8b by default. It accepts suggestions for only five fields: property name, address, utility, assembly identifier and due date. The prompt asks for copied values with supporting quotes and treats the notice as untrusted input. The model has no tools."
       },
       {
         "type": "p",
-        "text": "The adapter checks each quotation against the original source and checks that the suggested value occurs in that quotation, using normalized whitespace and case for comparison. Unsupported suggestions are removed and generate warnings. This check establishes textual support, not semantic correctness. A malicious notice could still contain misleading facts, so review remains necessary."
+        "text": "The adapter checks that each quote appears in the source and that the suggested value appears in that quote, ignoring differences in case and whitespace. Unsupported suggestions are removed with a warning. A quoted value can still be misleading or assigned to the wrong field, so the operator must review it."
       },
       {
         "type": "p",
-        "text": "Dates stay as copied text until the reviewer supplies an ISO date for approval. The application does not invent a confidence percentage. No model output can record a test outcome, infer acceptance, mark an invoice paid, or close a job. Summary generation is deterministic."
+        "text": "Dates remain copied text until the reviewer supplies a valid ISO date for approval. The app does not display an invented confidence percentage. The model cannot enter test outcomes, accept a submission, mark an invoice paid or close a job. Fixed code builds the summary."
       },
       {
         "type": "h",
@@ -473,7 +473,7 @@
       },
       {
         "type": "p",
-        "text": "The real local model matched 15 of 15 expected field outcomes across 3 synthetic notices, including one absent due date and one notice containing hostile instructions. Model call time: 1.427 to 1.919 seconds. The exact retained run and source fixture are listed with the validation evidence. A small synthetic evaluation demonstrates connectivity and controls; it does not estimate production extraction accuracy."
+        "text": "The real local-model run matched all 15 expected field outcomes across three synthetic notices. One notice had no due date and another contained hostile instructions. Calls took 1.427-1.919 seconds. The saved fixtures and results show this small test worked; they do not establish accuracy on production notices."
       }
     ]
   },
@@ -482,7 +482,7 @@
     "elements": [
       {
         "type": "p",
-        "text": "Validation date: November 24 2026. Environment: Windows, Python standard library application, SQLite and a local Ollama service. Tests isolate persistent state in temporary databases. Model failures and response-validation branches use controlled doubles; the live model run is reported separately."
+        "text": "The original validation was run on November 24, 2026, on Windows with Python, SQLite and local Ollama. Automated tests use temporary databases. Controlled model responses exercise error and validation branches. The real-model evaluation is recorded separately."
       },
       {
         "type": "table",
@@ -535,11 +535,11 @@
       },
       {
         "type": "p",
-        "text": "Passing these checks means the tested prototype paths behaved as expected on the retained fixtures. It does not establish a compliant test result, a verified payment, user adoption or better business performance. It also does not establish the larger A2 five-user load target, backup restore target or five-person usability target."
+        "text": "These results support the specific paths and fixtures tested. They do not verify a physical test, payment, user adoption or business improvement. The larger A2 load, backup-restore and five-person usability targets also remain untested."
       },
       {
         "type": "p",
-        "text": "The November 24 suite differs from the 24 business scenarios planned in Assignment 2. Equal counts do not establish original-scenario coverage. A separate December 5 regression rerun passed 24/24 tests; its raw command, runtime and output are in docs/validation-rerun-2026-12-05.txt. The browser and three-notice model observations above remain dated November 24. The separate December 5 rehearsal check is reported next."
+        "text": "The 24 automated checks are not the same as the 24 business scenarios planned in A2. A separate December 5 rerun passed all 24 automated tests; docs/validation-rerun-2026-12-05.txt saves the command and output. The browser review and three-notice model evaluation remain dated November 24. The next page records a separate December 5 model check."
       }
     ]
   },
@@ -548,7 +548,7 @@
     "elements": [
       {
         "type": "p",
-        "text": "A separate December 5 rehearsal contacted the real local model through the running application API using samples/cypress-notice.txt and a separate synthetic rehearsal database. It returned HTTP 201 and a pending draft. All five expected fixture fields matched. The operational job list was identical before and after extraction, so this request did not approve a job."
+        "text": "On December 5, a separate rehearsal sent samples/cypress-notice.txt through the running app API to the real local model. It used a separate synthetic database. The response was HTTP 201 with a pending draft, and all five expected fields matched. The job list was unchanged before and after extraction: this request did not approve or create a job."
       },
       {
         "type": "table",
@@ -596,11 +596,11 @@
       },
       {
         "type": "p",
-        "text": "The cold request took 63.028 seconds, including model startup and first inference. This differs from the smaller warm-model timings in the November record. Warm up the model before a live demonstration and retain manual entry for model failure. No service-time guarantee is inferred from either run."
+        "text": "This cold request took 63.028 seconds, including model loading and the first inference. The November timings came from a warm model. A demonstration should load the model beforehand and keep manual entry available. Neither run establishes a response-time guarantee."
       },
       {
         "type": "p",
-        "text": "The unchanged raw API record is docs/rehearsal-ai-check-2026-12-05.json. It retains the response, candidates, evidence excerpts, timestamp and before/after job lists. This is one additional synthetic rehearsal check, not a repeat of the full three-case evaluation or a stakeholder study. Original November JSON results remain unchanged."
+        "text": "docs/rehearsal-ai-check-2026-12-05.json preserves the raw response, candidates, source quotes, time and before/after job lists. This was one additional synthetic check, not a rerun of the three-notice evaluation or a stakeholder study. The original November results are unchanged."
       }
     ]
   },
@@ -653,7 +653,7 @@
     "elements": [
       {
         "type": "p",
-        "text": "Assignments 1 and 2 considered a shared spreadsheet, configuring existing software and building a small companion application. The final choice is a course prototype decision. The target business has not confirmed its current tools or a gap that justifies custom deployment. [1,7]"
+        "text": "Assignments 1 and 2 compared a shared spreadsheet, configuring existing software and a small custom app. I am presenting the custom app as a course prototype, not a confirmed deployment choice. The business has not confirmed its current tools or whether it needs a replacement. [1,7]"
       },
       {
         "type": "table",
@@ -691,7 +691,7 @@
       },
       {
         "type": "p",
-        "text": "The contribution is a specific, traceable workflow and its explicit authority boundaries. It combines source-linked candidates with fixed closeout guards and preserves a failed attempt after a retest. It does not establish a new AI algorithm or unique commercial capability. Existing tools may already provide an adequate or better solution."
+        "text": "The main contribution is a workflow whose rules can be inspected and tested: review the source, retain failed attempts, separate submission from acceptance and check evidence before closeout. This is not a new AI algorithm or a claim of commercial novelty. An existing tool may meet the need better."
       },
       {
         "type": "h",
@@ -699,7 +699,7 @@
       },
       {
         "type": "p",
-        "text": "Ask the manager and an office user to walk through a routine renewal and a difficult closeout. Compare the same cases across the three options. Record handling time, missing evidence, duplicate entry, correction handling and expected operating cost. Configure or stop if an existing tool meets the need. The earlier 20% office-time improvement remains an unmeasured target, with no achieved savings or purchase intent claimed. [1,7]"
+        "text": "Before a pilot, a manager and an office user should walk through a routine renewal and a difficult closeout. The same cases should be tried with all three options. Useful comparisons include handling time, missing evidence, duplicate entry, corrections and operating cost. If an existing tool meets the need, configuring it may be the better choice. The earlier 20% office-time improvement is still a target, not a measured result. [1,7]"
       }
     ]
   },
@@ -712,11 +712,11 @@
       },
       {
         "type": "p",
-        "text": "This is a single-operator local demonstration. There is no sign-in, staff role enforcement, tenant separation or independent verification of actor identity. It must remain on loopback and use synthetic records. The local database and exported files require normal operating-system protection. A production deployment needs authenticated roles, access controls, transport security, a retention policy and a recovery process."
+        "text": "This prototype is for one operator on a local computer using synthetic records. It has no sign-in, staff permissions, tenant separation or verified actor identity. The server stays on loopback. A real deployment would need access controls, secure transport, a retention policy, protected exports and a tested recovery process."
       },
       {
         "type": "p",
-        "text": "The design omits credential and gauge readiness, OCR, immutable report correction versions, automated deadline monitoring, separate task ownership, unpaid and nonbillable closure, closed-job reopening, a full customer/property registry, accounting integrations and economic reporting. Those A2 items remain deferred. No target-business response, workflow observation, operational savings or willingness to pay has been established."
+        "text": "Unfinished A2 features include credential and gauge checks, OCR, report correction versions, deadline monitoring, task ownership, unpaid or nonbillable closeout, reopening, a full customer/property registry, accounting links and business metrics. There is also no documented target-business feedback or measured operating benefit."
       },
       {
         "type": "h",
@@ -724,15 +724,15 @@
       },
       {
         "type": "p",
-        "text": "OpenAI Codex generated substantial portions of the implementation, test code, diagrams, documentation and earlier presentation drafts. It also inspected supplied course documents, proposed the narrowed scope and ran automated checks. The application separately uses the configured Ollama model for optional notice candidate extraction. These are different uses of AI and are recorded separately in the repository assistance log."
+        "text": "I used OpenAI Codex to help produce substantial parts of the code, tests, diagrams and report, as well as earlier presentation drafts. Codex also checked course documents, proposed a narrower scope and ran technical checks. Separately, the app uses Ollama only to suggest notice fields. docs/ai-assistance.md records both uses."
       },
       {
         "type": "p",
-        "text": "AI-produced suggestions were revised to use the course's canonical roles, add standard UML behavior representation, preserve submission versus acceptance, avoid calling unverified work Ready, and retain failed test attempts. Automated checks and model-response validation provide technical evidence. They do not show that the student has personally understood or approved every generated element."
+        "text": "The generated design was revised to use the course's canonical roles and standard UML views. Other changes separated submission from acceptance, replaced Ready with Reviewed and preserved failed test attempts. Tests support those behaviors. They do not establish that I have personally reviewed and understood every generated part."
       },
       {
         "type": "p",
-        "text": "Before submitting or presenting, Wilmer Batista must review the running workflow and retained results, verify the report against the source, and be able to explain the state guards, canonical mapping, model boundary and omitted features. The project does not represent an independent student code review or business stakeholder validation as completed."
+        "text": "I remain responsible for reading the final report, checking it against the source and explaining the design. That review includes the state rules, architecture mapping, model boundary, results and unfinished features. It cannot be replaced by an automated check, and this report does not record it as completed."
       },
       {
         "type": "h",
@@ -740,7 +740,7 @@
       },
       {
         "type": "p",
-        "text": "A real pilot should begin with stakeholder discovery and an audit of existing tools. Only then should it add identity and role checks, readiness rules, utility correction handling and restore validation. A representative notice set and actual operator sessions are needed before estimating AI accuracy or office-time improvement."
+        "text": "The next step toward a real pilot is stakeholder discovery and a review of existing tools. That should guide identity controls, readiness checks, utility correction handling and backup-restore tests. A larger notice set and actual operator sessions are needed before estimating extraction accuracy or time savings."
       }
     ]
   },
@@ -749,7 +749,7 @@
     "elements": [
       {
         "type": "p",
-        "text": "The supplied Grading Criteria sets Problem Reality and Originality at 20 points each, and Documentation and Technical at 30 points each. This evidence map explains what the package supports and what remains unresolved. It predicts no score. [6]"
+        "text": "The rubric assigns 20 points each to Problem Reality and Originality, and 30 each to Documentation and Technical Quality. The table shows the available evidence and remaining gaps; it does not predict a grade. [6]"
       },
       {
         "type": "table",
@@ -792,7 +792,7 @@
       },
       {
         "type": "p",
-        "text": "The architecture views now name the course's canonical roles. Separate UML sequence and state models explain the behavior requested in the feedback. The full disposition makes departures from Assignment 2 reviewable. These changes improve traceability without inventing stakeholder evidence or adding an autonomous model solely to make the diagram appear complete."
+        "text": "The revised diagrams use the course's canonical role names. Separate sequence and state diagrams explain behavior, and the appendix shows how the final scope differs from Assignment 2. Missing features and stakeholder evidence remain identified rather than being presented as finished."
       },
       {
         "type": "h",
@@ -800,7 +800,7 @@
       },
       {
         "type": "p",
-        "text": "The live course instructions require the student to read and understand AI-assisted work and explicitly exclude slide presentations. The report, source, diagrams and documented local demonstration form the submission. A past late-delivery penalty is a separate assessment issue. Canvas was checked on December 5: this assignment is due Sunday, December 6 at 11:59 PM and accepts PDF or MP4. The assignment text directs submission as a PDF. [2,8]"
+        "text": "The live instructions require a personal review of AI-assisted work and exclude slide presentations. This package provides the PDF, source, diagrams and local run instructions. Canvas was checked on December 5: the deadline displayed is Sunday, December 6 at 11:59 PM. Although PDF and MP4 uploads are accepted, the assignment specifically directs submission as a PDF. [2,8]"
       }
     ]
   },
@@ -880,8 +880,8 @@
             "Two canonical-role mappings and four UML views; editable PlantUML, SVG and PNG for Figures 1-6."
           ],
           [
-            "docs/Final_Report.html",
-            "Editable report content using the same sections as this PDF."
+            "docs/report-content.json and Final_Report.html",
+            "Editable content source and generated HTML companion. docs/render_report.py rebuilds the PDF."
           ],
           [
             "README and contribution guidance",
@@ -899,7 +899,7 @@
       },
       {
         "type": "p",
-        "text": "The earlier concept demo mentioned in Assignment 2 is background material. It is not used as evidence that this implementation passed its tests or has been deployed for a business. Course grading is determined by the instructor's current rubric; this report makes no claim of a predicted grade."
+        "text": "The earlier concept demo mentioned in Assignment 2 is background only. It is not evidence that this implementation passed its tests or was deployed for a business. The instructor's current rubric determines the grade."
       }
     ]
   },
@@ -908,7 +908,7 @@
     "elements": [
       {
         "type": "p",
-        "text": "Baseline: Assignment 2, Tables 1-2, pages 7-8. Partial means a retained subset with unmet original acceptance criteria. Deferred means the capability is outside this slice. Not validated means the original measurable acceptance has not been demonstrated. No row claims full A2 implementation. [1]"
+        "text": "Baseline: Assignment 2, Tables 1-2, pages 7-8. Partial means some behavior is implemented but original criteria are still unmet. Deferred means it is outside the final prototype. Not validated means its measurable target has not been tested. None of these rows claims full A2 completion. [1]"
       },
       {
         "type": "table",
@@ -952,7 +952,7 @@
       },
       {
         "type": "p",
-        "text": "The P01-P10 prototype requirements remain the implemented acceptance slice. docs/requirements-traceability.md maps them to named tests; docs/a2-disposition.md retains this complete original-baseline disposition. Scope refinement is disclosed, not a claim that the original Must criteria were waived."
+        "text": "P01-P10 describe the final prototype. docs/requirements-traceability.md links them to code and named tests. docs/a2-disposition.md records all original requirements. Narrowing the scope does not mean the original Must criteria were waived."
       }
     ]
   },
@@ -961,7 +961,7 @@
     "elements": [
       {
         "type": "p",
-        "text": "Baseline: Assignment 2, Tables 1-2, pages 7-8. Partial means a retained subset with unmet original acceptance criteria. Deferred means the capability is outside this slice. Not validated means the original measurable acceptance has not been demonstrated. No row claims full A2 implementation. [1]"
+        "text": "Baseline: Assignment 2, Tables 1-2, pages 7-8. Partial means some behavior is implemented but original criteria are still unmet. Deferred means it is outside the final prototype. Not validated means its measurable target has not been tested. None of these rows claims full A2 completion. [1]"
       },
       {
         "type": "table",
@@ -1005,7 +1005,7 @@
       },
       {
         "type": "p",
-        "text": "The P01-P10 prototype requirements remain the implemented acceptance slice. docs/requirements-traceability.md maps them to named tests; docs/a2-disposition.md retains this complete original-baseline disposition. Scope refinement is disclosed, not a claim that the original Must criteria were waived."
+        "text": "P01-P10 describe the final prototype. docs/requirements-traceability.md links them to code and named tests. docs/a2-disposition.md records all original requirements. Narrowing the scope does not mean the original Must criteria were waived."
       }
     ]
   },
@@ -1014,7 +1014,7 @@
     "elements": [
       {
         "type": "p",
-        "text": "Baseline: Assignment 2, Tables 1-2, pages 7-8. Partial means a retained subset with unmet original acceptance criteria. Deferred means the capability is outside this slice. Not validated means the original measurable acceptance has not been demonstrated. No row claims full A2 implementation. [1]"
+        "text": "Baseline: Assignment 2, Tables 1-2, pages 7-8. Partial means some behavior is implemented but original criteria are still unmet. Deferred means it is outside the final prototype. Not validated means its measurable target has not been tested. None of these rows claims full A2 completion. [1]"
       },
       {
         "type": "table",
@@ -1058,7 +1058,7 @@
       },
       {
         "type": "p",
-        "text": "The P01-P10 prototype requirements remain the implemented acceptance slice. docs/requirements-traceability.md maps them to named tests; docs/a2-disposition.md retains this complete original-baseline disposition. Scope refinement is disclosed, not a claim that the original Must criteria were waived."
+        "text": "P01-P10 describe the final prototype. docs/requirements-traceability.md links them to code and named tests. docs/a2-disposition.md records all original requirements. Narrowing the scope does not mean the original Must criteria were waived."
       }
     ]
   },
@@ -1067,7 +1067,7 @@
     "elements": [
       {
         "type": "p",
-        "text": "Baseline: Assignment 2, Tables 1-2, pages 7-8. Partial means a retained subset with unmet original acceptance criteria. Deferred means the capability is outside this slice. Not validated means the original measurable acceptance has not been demonstrated. No row claims full A2 implementation. [1]"
+        "text": "Baseline: Assignment 2, Tables 1-2, pages 7-8. Partial means some behavior is implemented but original criteria are still unmet. Deferred means it is outside the final prototype. Not validated means its measurable target has not been tested. None of these rows claims full A2 completion. [1]"
       },
       {
         "type": "table",
@@ -1111,7 +1111,7 @@
       },
       {
         "type": "p",
-        "text": "The P01-P10 prototype requirements remain the implemented acceptance slice. docs/requirements-traceability.md maps them to named tests; docs/a2-disposition.md retains this complete original-baseline disposition. Scope refinement is disclosed, not a claim that the original Must criteria were waived."
+        "text": "P01-P10 describe the final prototype. docs/requirements-traceability.md links them to code and named tests. docs/a2-disposition.md records all original requirements. Narrowing the scope does not mean the original Must criteria were waived."
       }
     ]
   }

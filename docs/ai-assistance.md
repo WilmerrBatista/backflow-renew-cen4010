@@ -48,3 +48,7 @@ The following review requires the student and has not been represented as comple
 - Replace any wording the student cannot explain with accurate wording they understand.
 
 No business endorsement, field result, collected revenue, production integration or achieved saving is invented in this project.
+
+## Plain-language report revision
+
+On December 5, Codex edited the final report at the student's request for shorter sentences, familiar wording and a consistent first-person account of the project scope and AI assistance. The revision preserves required section headings, architecture mappings, requirement statuses, dated test results and limitations. It does not claim that the student performed a personal read-through or that stakeholder validation occurred. Raw validation records and application code were not changed. The PDF and HTML were regenerated from the revised JSON source and checked separately.
