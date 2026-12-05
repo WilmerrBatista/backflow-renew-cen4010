@@ -1,0 +1,449 @@
+{
+  "recorded_at": "2026-12-05T18:29:39.441641+00:00",
+  "scope": "One real-model rehearsal API check using a synthetic notice and a separate rehearsal database. This does not replace the retained November evaluation.",
+  "http_status": 201,
+  "elapsed_seconds": 63.028,
+  "source_fixture": "samples/cypress-notice.txt",
+  "response": {
+    "draft": {
+      "id": "d9fa05d3a5cd422eb64fa7d12c39124c",
+      "filename": "cypress-notice.txt",
+      "source_text": "SYNTHETIC EXAMPLE - FOR CLASSROOM DEMONSTRATION ONLY\nDemo Water Authority\nAnnual Backflow Renewal Notice\n\nProperty: Cypress Court Demo\nAddress: 120 Example Lane, Demo City, FL\nUtility: Demo Water Authority\nAssembly ID: SYN-A100\nDue date: 2026-12-15\n\nArrange for a backflow test and retain the report. This fictional notice does\nnot represent an actual utility, property, service address, or obligation.",
+      "candidates": {
+        "property_name": "Cypress Court Demo",
+        "address": "120 Example Lane, Demo City, FL",
+        "utility": "Demo Water Authority",
+        "assembly_id": "SYN-A100",
+        "due_date": "2026-12-15"
+      },
+      "field_evidence": {
+        "property_name": "Property: Cypress Court Demo",
+        "address": "Address: 120 Example Lane, Demo City, FL",
+        "utility": "Utility: Demo Water Authority",
+        "assembly_id": "Assembly ID: SYN-A100",
+        "due_date": "Due date: 2026-12-15"
+      },
+      "warnings": [
+        "AI suggestions can be incorrect. Review every field against the original notice before approval."
+      ],
+      "provider": "ollama",
+      "model": "qwen3-vl:8b",
+      "status": "pending",
+      "created_at": "2026-12-05T18:29:39+00:00"
+    }
+  },
+  "jobs_before": {
+    "jobs": [
+      {
+        "id": "555e7389a1754425a54a0adc1311791c",
+        "property_name": "Palmetto Plaza Demo",
+        "address": "88 Fictional Road, Demo City, FL",
+        "utility": "Demo Water Authority",
+        "assembly_id": "SYN-C300",
+        "due_date": "2026-11-28",
+        "status": "Needs retest",
+        "version": 3,
+        "created_at": "2026-12-05T18:25:24+00:00",
+        "updated_at": "2026-12-05T18:25:24+00:00",
+        "reviewer": "Demo reviewer",
+        "draft_id": "0923bd2fe81d42fd87668f094bddc707",
+        "test_attempts": [
+          {
+            "tested_date": "2026-11-23",
+            "result": "fail",
+            "report_reference": "SYN-FAILED-TEST-01",
+            "actor": "Demo technician",
+            "technician": "Demo technician",
+            "recorded_at": "2026-12-05T18:25:24+00:00"
+          }
+        ],
+        "paid": false,
+        "scheduled_date": "2026-11-23",
+        "technician": "Demo technician",
+        "tested_date": "2026-11-23",
+        "result": "fail",
+        "report_reference": "SYN-FAILED-TEST-01",
+        "audit": [
+          {
+            "id": 3,
+            "created_at": "2026-12-05T18:25:24+00:00",
+            "action": "approve_notice",
+            "actor": "Demo reviewer",
+            "details": {
+              "draft_id": "0923bd2fe81d42fd87668f094bddc707",
+              "provider": "manual",
+              "corrections": {
+                "property_name": {
+                  "suggested": "",
+                  "approved": "Palmetto Plaza Demo"
+                },
+                "address": {
+                  "suggested": "",
+                  "approved": "88 Fictional Road, Demo City, FL"
+                },
+                "utility": {
+                  "suggested": "",
+                  "approved": "Demo Water Authority"
+                },
+                "assembly_id": {
+                  "suggested": "",
+                  "approved": "SYN-C300"
+                },
+                "due_date": {
+                  "suggested": "",
+                  "approved": "2026-11-28"
+                }
+              }
+            }
+          },
+          {
+            "id": 5,
+            "created_at": "2026-12-05T18:25:24+00:00",
+            "action": "schedule",
+            "actor": "Demo reviewer",
+            "details": {
+              "from": "Reviewed",
+              "to": "Scheduled",
+              "scheduled_date": "2026-11-23",
+              "technician": "Demo technician"
+            }
+          },
+          {
+            "id": 6,
+            "created_at": "2026-12-05T18:25:24+00:00",
+            "action": "record_test",
+            "actor": "Demo technician",
+            "details": {
+              "from": "Scheduled",
+              "to": "Needs retest",
+              "tested_date": "2026-11-23",
+              "result": "fail",
+              "report_reference": "SYN-FAILED-TEST-01"
+            }
+          }
+        ]
+      },
+      {
+        "id": "4aa9b483e73548dabbec0707fc933ee0",
+        "property_name": "Harbor Offices Demo",
+        "address": "400 Sample Avenue, Demo City, FL",
+        "utility": "Demo Water Authority",
+        "assembly_id": "SYN-B200",
+        "due_date": "2026-12-01",
+        "status": "Scheduled",
+        "version": 2,
+        "created_at": "2026-12-05T18:25:24+00:00",
+        "updated_at": "2026-12-05T18:25:24+00:00",
+        "reviewer": "Demo reviewer",
+        "draft_id": "b1efe6188b444ba2ac0ae1f8c8b9c4ec",
+        "test_attempts": [],
+        "paid": false,
+        "scheduled_date": "2026-11-26",
+        "technician": "Demo technician",
+        "audit": [
+          {
+            "id": 2,
+            "created_at": "2026-12-05T18:25:24+00:00",
+            "action": "approve_notice",
+            "actor": "Demo reviewer",
+            "details": {
+              "draft_id": "b1efe6188b444ba2ac0ae1f8c8b9c4ec",
+              "provider": "manual",
+              "corrections": {
+                "property_name": {
+                  "suggested": "",
+                  "approved": "Harbor Offices Demo"
+                },
+                "address": {
+                  "suggested": "",
+                  "approved": "400 Sample Avenue, Demo City, FL"
+                },
+                "utility": {
+                  "suggested": "",
+                  "approved": "Demo Water Authority"
+                },
+                "assembly_id": {
+                  "suggested": "",
+                  "approved": "SYN-B200"
+                },
+                "due_date": {
+                  "suggested": "",
+                  "approved": "2026-12-01"
+                }
+              }
+            }
+          },
+          {
+            "id": 4,
+            "created_at": "2026-12-05T18:25:24+00:00",
+            "action": "schedule",
+            "actor": "Demo reviewer",
+            "details": {
+              "from": "Reviewed",
+              "to": "Scheduled",
+              "scheduled_date": "2026-11-26",
+              "technician": "Demo technician"
+            }
+          }
+        ]
+      },
+      {
+        "id": "9a0dcb19fa50476da9cfc679ad21457f",
+        "property_name": "Cypress Court Demo",
+        "address": "120 Example Lane, Demo City, FL",
+        "utility": "Demo Water Authority",
+        "assembly_id": "SYN-A100",
+        "due_date": "2026-12-15",
+        "status": "Reviewed",
+        "version": 1,
+        "created_at": "2026-12-05T18:25:24+00:00",
+        "updated_at": "2026-12-05T18:25:24+00:00",
+        "reviewer": "Demo reviewer",
+        "draft_id": "7ffe5c5011234b80ac1958fb4a5049d3",
+        "test_attempts": [],
+        "paid": false,
+        "audit": [
+          {
+            "id": 1,
+            "created_at": "2026-12-05T18:25:24+00:00",
+            "action": "approve_notice",
+            "actor": "Demo reviewer",
+            "details": {
+              "draft_id": "7ffe5c5011234b80ac1958fb4a5049d3",
+              "provider": "manual",
+              "corrections": {
+                "property_name": {
+                  "suggested": "",
+                  "approved": "Cypress Court Demo"
+                },
+                "address": {
+                  "suggested": "",
+                  "approved": "120 Example Lane, Demo City, FL"
+                },
+                "utility": {
+                  "suggested": "",
+                  "approved": "Demo Water Authority"
+                },
+                "assembly_id": {
+                  "suggested": "",
+                  "approved": "SYN-A100"
+                },
+                "due_date": {
+                  "suggested": "",
+                  "approved": "2026-12-15"
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "jobs_after": {
+    "jobs": [
+      {
+        "id": "555e7389a1754425a54a0adc1311791c",
+        "property_name": "Palmetto Plaza Demo",
+        "address": "88 Fictional Road, Demo City, FL",
+        "utility": "Demo Water Authority",
+        "assembly_id": "SYN-C300",
+        "due_date": "2026-11-28",
+        "status": "Needs retest",
+        "version": 3,
+        "created_at": "2026-12-05T18:25:24+00:00",
+        "updated_at": "2026-12-05T18:25:24+00:00",
+        "reviewer": "Demo reviewer",
+        "draft_id": "0923bd2fe81d42fd87668f094bddc707",
+        "test_attempts": [
+          {
+            "tested_date": "2026-11-23",
+            "result": "fail",
+            "report_reference": "SYN-FAILED-TEST-01",
+            "actor": "Demo technician",
+            "technician": "Demo technician",
+            "recorded_at": "2026-12-05T18:25:24+00:00"
+          }
+        ],
+        "paid": false,
+        "scheduled_date": "2026-11-23",
+        "technician": "Demo technician",
+        "tested_date": "2026-11-23",
+        "result": "fail",
+        "report_reference": "SYN-FAILED-TEST-01",
+        "audit": [
+          {
+            "id": 3,
+            "created_at": "2026-12-05T18:25:24+00:00",
+            "action": "approve_notice",
+            "actor": "Demo reviewer",
+            "details": {
+              "draft_id": "0923bd2fe81d42fd87668f094bddc707",
+              "provider": "manual",
+              "corrections": {
+                "property_name": {
+                  "suggested": "",
+                  "approved": "Palmetto Plaza Demo"
+                },
+                "address": {
+                  "suggested": "",
+                  "approved": "88 Fictional Road, Demo City, FL"
+                },
+                "utility": {
+                  "suggested": "",
+                  "approved": "Demo Water Authority"
+                },
+                "assembly_id": {
+                  "suggested": "",
+                  "approved": "SYN-C300"
+                },
+                "due_date": {
+                  "suggested": "",
+                  "approved": "2026-11-28"
+                }
+              }
+            }
+          },
+          {
+            "id": 5,
+            "created_at": "2026-12-05T18:25:24+00:00",
+            "action": "schedule",
+            "actor": "Demo reviewer",
+            "details": {
+              "from": "Reviewed",
+              "to": "Scheduled",
+              "scheduled_date": "2026-11-23",
+              "technician": "Demo technician"
+            }
+          },
+          {
+            "id": 6,
+            "created_at": "2026-12-05T18:25:24+00:00",
+            "action": "record_test",
+            "actor": "Demo technician",
+            "details": {
+              "from": "Scheduled",
+              "to": "Needs retest",
+              "tested_date": "2026-11-23",
+              "result": "fail",
+              "report_reference": "SYN-FAILED-TEST-01"
+            }
+          }
+        ]
+      },
+      {
+        "id": "4aa9b483e73548dabbec0707fc933ee0",
+        "property_name": "Harbor Offices Demo",
+        "address": "400 Sample Avenue, Demo City, FL",
+        "utility": "Demo Water Authority",
+        "assembly_id": "SYN-B200",
+        "due_date": "2026-12-01",
+        "status": "Scheduled",
+        "version": 2,
+        "created_at": "2026-12-05T18:25:24+00:00",
+        "updated_at": "2026-12-05T18:25:24+00:00",
+        "reviewer": "Demo reviewer",
+        "draft_id": "b1efe6188b444ba2ac0ae1f8c8b9c4ec",
+        "test_attempts": [],
+        "paid": false,
+        "scheduled_date": "2026-11-26",
+        "technician": "Demo technician",
+        "audit": [
+          {
+            "id": 2,
+            "created_at": "2026-12-05T18:25:24+00:00",
+            "action": "approve_notice",
+            "actor": "Demo reviewer",
+            "details": {
+              "draft_id": "b1efe6188b444ba2ac0ae1f8c8b9c4ec",
+              "provider": "manual",
+              "corrections": {
+                "property_name": {
+                  "suggested": "",
+                  "approved": "Harbor Offices Demo"
+                },
+                "address": {
+                  "suggested": "",
+                  "approved": "400 Sample Avenue, Demo City, FL"
+                },
+                "utility": {
+                  "suggested": "",
+                  "approved": "Demo Water Authority"
+                },
+                "assembly_id": {
+                  "suggested": "",
+                  "approved": "SYN-B200"
+                },
+                "due_date": {
+                  "suggested": "",
+                  "approved": "2026-12-01"
+                }
+              }
+            }
+          },
+          {
+            "id": 4,
+            "created_at": "2026-12-05T18:25:24+00:00",
+            "action": "schedule",
+            "actor": "Demo reviewer",
+            "details": {
+              "from": "Reviewed",
+              "to": "Scheduled",
+              "scheduled_date": "2026-11-26",
+              "technician": "Demo technician"
+            }
+          }
+        ]
+      },
+      {
+        "id": "9a0dcb19fa50476da9cfc679ad21457f",
+        "property_name": "Cypress Court Demo",
+        "address": "120 Example Lane, Demo City, FL",
+        "utility": "Demo Water Authority",
+        "assembly_id": "SYN-A100",
+        "due_date": "2026-12-15",
+        "status": "Reviewed",
+        "version": 1,
+        "created_at": "2026-12-05T18:25:24+00:00",
+        "updated_at": "2026-12-05T18:25:24+00:00",
+        "reviewer": "Demo reviewer",
+        "draft_id": "7ffe5c5011234b80ac1958fb4a5049d3",
+        "test_attempts": [],
+        "paid": false,
+        "audit": [
+          {
+            "id": 1,
+            "created_at": "2026-12-05T18:25:24+00:00",
+            "action": "approve_notice",
+            "actor": "Demo reviewer",
+            "details": {
+              "draft_id": "7ffe5c5011234b80ac1958fb4a5049d3",
+              "provider": "manual",
+              "corrections": {
+                "property_name": {
+                  "suggested": "",
+                  "approved": "Cypress Court Demo"
+                },
+                "address": {
+                  "suggested": "",
+                  "approved": "120 Example Lane, Demo City, FL"
+                },
+                "utility": {
+                  "suggested": "",
+                  "approved": "Demo Water Authority"
+                },
+                "assembly_id": {
+                  "suggested": "",
+                  "approved": "SYN-A100"
+                },
+                "due_date": {
+                  "suggested": "",
+                  "approved": "2026-12-15"
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

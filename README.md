@@ -91,7 +91,7 @@ Implemented: plain-text notice intake, review and rejection, source-linked AI ca
 
 Deferred from Assignment 2: production authentication and roles, tester credentials and gauge validity, readiness recalculation, report-file versioning, OCR/PDF ingestion, utility APIs, payment processing, automated reminders, multi-company tenancy, formal backup recovery, role enforcement, production monitoring and stakeholder evaluation. Dates, references and payment assertions require human verification. A record of a reference does not prove the external event occurred.
 
-The user must review the final report and presentation and be able to explain the code and diagrams before submission. Most initial code, documentation, diagrams and agent-run tests were created with Codex assistance. See `docs/ai-assistance.md` for the contribution and review record.
+The student must review the written report and running prototype and be able to explain the code and diagrams before submission. Most initial code, documentation, diagrams and agent-run tests were created with Codex assistance. See `docs/ai-assistance.md` for the contribution and review record.
 
 ## Project materials
 
@@ -100,10 +100,13 @@ Revised December 5, 2026 against the supplied Assignment 1/2 reports, canonical 
 - `docs/Backflow_Renew_Final_Report.pdf`: implemented solution design and validation evidence.
 - `docs/diagrams/`: editable PlantUML sources plus SVG and PNG exports.
 - `docs/a2-disposition.md`: status, remaining acceptance gaps and rationale for every original FR and NFR.
-- `docs/presentation-notes.md`: presentation and demonstration notes.
-- `docs/Backflow_Renew_Final_Presentation.pptx`: current 10-slide presentation with editable diagrams/tables and native speaker notes. Use this December revision instead of the earlier saved Slides deck.
+- `docs/DEMO_GUIDE.md`: normal and exception demonstration paths, file responsibilities and student review prompts.
 - `docs/SUBMISSION_CHECKLIST.md`: final handoff checks and links.
 - `CONTRIBUTING.md`: how to propose changes and run checks.
 - `LICENSE`: MIT license for this repository's original code and documentation. Model software and weights have their own licenses.
 
 The prototype is demonstrated locally. A running local application is not a publicly hosted production service.
+
+## Verified submission format
+
+The [live final-project instructions](https://docs.google.com/document/d/1ebZ1NEFpfzSrfttllNwwwBEoKR1Xn9xQQelDL-CLuzA/edit), checked with the FAU account on December 5, explicitly exclude slide presentations. Submit the written report PDF, which contains the GitHub link and documented local run path. Slide artifacts from an earlier preparation draft are excluded from this package. Canvas accepts PDF/MP4 and directs submission as a PDF. Instructor access to this private repository must be confirmed; uploading a localhost link does not give another computer access to the running server.

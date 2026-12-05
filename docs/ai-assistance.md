@@ -35,6 +35,8 @@ On December 5, 2026, Codex reviewed the newly supplied Assignment 1/2 reports, g
 
 Codex then built the matching 10-slide editable PowerPoint because the earlier saved Slides deck could not open an editing session. It rendered every slide, corrected diagram text spacing and verified the saved native notes, source sections, editable tables, font policy and successful re-import. These are authoring checks, not a claim that the student reviewed the deck or that it was executed in native PowerPoint. The slide diagrams simplify the full report views; speaker notes identify the complete figures and omitted alternative branches.
 
+That slide-based handoff was subsequently rejected as a submission artifact. After the student restored FAU browser access, Codex read the live final-project document and Canvas assignment on December 5. The live document explicitly prohibits slide presentations, unlike the earlier PDF preparation baseline. Codex's earlier advice to upload a PowerPoint was incorrect. The current repository/package removes the slide file, replaces its notes with `DEMO_GUIDE.md`, follows the required written-report headings and moves the architecture diagrams immediately after the problem scenario. The earlier slide draft remains only in private preparation history. No slide presentation is part of the current submission.
+
 The following review requires the student and has not been represented as completed by Codex:
 
 - Run the full demo and inspect a failed test followed by a passing retest.

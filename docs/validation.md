@@ -12,6 +12,8 @@ HTTP tests cover normal reads, JSON validation, media types, input size, cross-o
 
 ## Real local model evaluation
 
+A later [December 5 rehearsal API check](rehearsal-ai-check-2026-12-05.json) used one synthetic notice and a separate rehearsal database. It returned all five expected candidates in a pending draft with HTTP 201 and left the operational job list unchanged. The cold request took 63.028 seconds, including model startup and first inference. This is a separate one-case rehearsal observation; it does not replace or broaden the November three-case evaluation below.
+
 A separate December 5, 2026 regression run used Python 3.12.16 and passed all 24 automated tests in 1.020 seconds. The raw command, runtime and output are retained in [the December 5 rerun](validation-rerun-2026-12-05.txt). It uses mocked generation and does not repeat the November browser or real-model evaluation. The original November 24 JSON evidence remains unchanged.
 
 `python tests/evaluate_ai.py --output docs/ai-evaluation.json` contacted the local Ollama model `qwen3-vl:8b`. The [retained evaluation](ai-evaluation.json) records every expected and observed field, source quote, warning and elapsed time.

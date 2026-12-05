@@ -1,27 +1,29 @@
 # Final project handoff
 
-The implementation and materials are prepared. Student review, access checks and actual course submission remain separate actions.
+The current submission is the written PDF report plus the GitHub project. No slide presentation is included. Student review, instructor access and the Canvas submission receipt remain separate from file preparation and automated checks.
 
-## Deliverables
+## Requirements verified December 5, 2026
 
-- Final Solution Design Report: `Backflow_Renew_Final_Report.pdf` in this folder.
-- Source repository: https://github.com/WilmerrBatista/backflow-renew-cen4010
-- Current presentation: [Backflow_Renew_Final_Presentation.pptx](Backflow_Renew_Final_Presentation.pptx), with speaker notes and sources. The previously saved Slides deck is an earlier version.
-- Local prototype: run `python server.py --seed`, then open http://127.0.0.1:8765
-- Demonstration instructions: repository README and `presentation-notes.md`.
-- Technical evidence: `validation-results.json`, `ai-evaluation.json`, `browser-validation.md`, diagrams and example closeout summary.
-- AI disclosure: `ai-assistance.md`.
+- [Canvas assignment](https://canvas.fau.edu/courses/200354/assignments/2825865): CEN4010 - Final Project, 100 points. Due **Sunday, December 6 at 11:59 PM**, as displayed in Canvas.
+- Canvas accepts **PDF and MP4** uploads and explicitly says **Submit as a PDF**.
+- The [live course document](https://docs.google.com/document/d/1ebZ1NEFpfzSrfttllNwwwBEoKR1Xn9xQQelDL-CLuzA/edit) specifies a Solution Design Report PDF, GitHub source and a running prototype with a deployment, recorded demonstration or reliable local run instructions.
+- The live document explicitly excludes slide presentations and says grading focuses mostly on the PDF report and GitHub. It does not require an MP4 merely because Canvas accepts that extension.
 
-## Before submitting
+## Prepared materials
 
-1. Read the report and run the demonstration yourself. Correct wording you cannot explain. Review the code and the four UML diagrams, especially the sequence diagram's human approval and failure branch.
-2. Confirm the current Canvas final-project assignment and checkpoint instructions, deadline, required file names and presentation format. The supplied five-page PDF does not state a deadline. The supplied four-page grading criteria and 17-page canonical architecture guide were reviewed on December 5, 2026; the revised report maps the evidence and remaining gaps. No grade outcome is guaranteed.
-3. The GitHub repository is private. Give the instructor the required repository access through GitHub, or change visibility yourself if the course requires public access. No instructor has been invited by this process.
-4. Open the current PowerPoint, inspect its speaker notes and rehearse the demo in your own words. Confirm the instructor can download it from the private repository or upload the PPTX directly if Canvas requires a file. Use this December revision instead of the earlier saved Slides deck.
-5. Demonstrate the app locally from a fresh clone or the source ZIP. Python is required; Ollama and a model are required only for the AI extraction route. Manual entry and the automated test suite work without a model.
-6. Retain the AI assistance disclosure and distinguish actual observations from planned features. No stakeholder interview or independent student validation is claimed.
-7. Upload the final PDF and the required links/materials to the course system, then verify its submission receipt. This package has not been submitted to Canvas.
+- `Backflow_Renew_Final_Report.pdf`: current written report using the required headings, with early architecture diagrams and a complete original-requirement appendix.
+- Repository: https://github.com/WilmerrBatista/backflow-renew-cen4010
+- `DEMO_GUIDE.md`: setup, normal and exception paths, code responsibilities and student review prompts.
+- `validation-results.json`, `ai-evaluation.json`, `validation-rerun-2026-12-05.txt` and `rehearsal-ai-check-2026-12-05.json`: distinct dated evidence records.
+- `ai-assistance.md`: material assistance, rejected/revised outputs and remaining student review.
+- The source ZIP is a backup/local distribution package. Canvas's accepted file types do not include ZIP or PPTX.
 
-The original full Assignment 2 feature set remains broader than this completed prototype slice. Deferred roles, credentials, gauge readiness, real utility/payment integrations and other features are listed explicitly in the report and README.
+## Before pressing Submit
 
-Review `a2-disposition.md` for every original FR/NFR status and `presentation-notes.md` for the matching speaking outline. Check the repository's latest commit for the December revision. A synchronized repository does not establish instructor access, a student rehearsal or a Canvas submission receipt.
+1. Read the written report and run the local workflow yourself. Replace any explanation you cannot defend with accurate wording you understand. Review the diagrams, human-review boundary, state guards and omitted A2 requirements.
+2. Confirm that the instructor can access the private GitHub repository. A private link by itself does not grant access. No instructor invitation or access verification is claimed here.
+3. Check that the PDF opens and that its GitHub and local-run instructions are present. A localhost URL works only on the machine running the server; the README supplies the reproducible setup path.
+4. Upload the current PDF to the Canvas assignment. Include an MP4 only if you choose to provide useful demonstration evidence or receive a separate instructor requirement. Do not upload a slide presentation.
+5. Complete the submission, reopen it, verify the attached PDF and submitted timestamp, and save a receipt/screenshot. This preparation process has not submitted the assignment to Canvas.
+
+The prototype still has no authenticated staff roles, tester/gauge readiness, complete report-correction lifecycle or validated stakeholder demand. Those limitations are disclosed rather than represented as completed work.
