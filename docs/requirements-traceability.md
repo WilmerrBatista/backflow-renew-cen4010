@@ -17,6 +17,8 @@ These P identifiers define the final implemented slice. They are narrower than A
 
 ## AI boundary evidence
 
+The [complete Assignment 2 disposition](a2-disposition.md) accounts for all ten original FRs and all ten NFRs. Its statuses apply to each full original requirement. The P identifiers above remain the narrower implemented slice. No original FR/NFR is represented as fully accepted on the basis of these tests.
+
 - Grounded candidates and removal of unsupported text: `test_grounded_fields_retained_unsupported_value_removed`.
 - Unexpected response types: `test_invalid_schema_and_field_types`.
 - Missing local model: `test_unavailable_model_reports_explicit_failure`.

@@ -1,0 +1,37 @@
+Recorded UTC: 2026-12-05T16:59:08.228952+00:00
+Local date: December 5, 2026 (America/New_York)
+Python: 3.12.16
+Platform: Windows
+Command: python -B -m unittest discover -s tests -v
+Scope: automated domain/HTTP tests with mocked generation; no live model, browser, stakeholder or business study.
+Exit code: 0
+
+test_grounded_fields_retained_unsupported_value_removed (test_workflow.AITests.test_grounded_fields_retained_unsupported_value_removed) ... ok
+test_invalid_schema_and_field_types (test_workflow.AITests.test_invalid_schema_and_field_types) ... ok
+test_malformed_or_truncated_generation_reports_failure (test_workflow.AITests.test_malformed_or_truncated_generation_reports_failure) ... ok
+test_model_response_cannot_select_workflow_action (test_workflow.AITests.test_model_response_cannot_select_workflow_action) ... ok
+test_unavailable_model_reports_explicit_failure (test_workflow.AITests.test_unavailable_model_reports_explicit_failure) ... ok
+test_api_read_and_static_headers (test_workflow.HTTPTests.test_api_read_and_static_headers) ... ok
+test_cross_origin_mutation_rejected (test_workflow.HTTPTests.test_cross_origin_mutation_rejected) ... ok
+test_host_header_rejected (test_workflow.HTTPTests.test_host_header_rejected) ... ok
+test_invalid_json_and_content_type (test_workflow.HTTPTests.test_invalid_json_and_content_type) ... ok
+test_oversized_input_rejected (test_workflow.HTTPTests.test_oversized_input_rejected) ... ok
+test_traversal_and_api_unknown_fail (test_workflow.HTTPTests.test_traversal_and_api_unknown_fail) ... ok
+test_close_requires_payment_and_later_renewal_date (test_workflow.WorkflowTests.test_close_requires_payment_and_later_renewal_date) ... ok
+test_complete_workflow_persists_audited_evidence (test_workflow.WorkflowTests.test_complete_workflow_persists_audited_evidence) ... ok
+test_duplicate_renewal_does_not_consume_pending_draft (test_workflow.WorkflowTests.test_duplicate_renewal_does_not_consume_pending_draft) ... ok
+test_failed_test_cannot_submit_and_retest_history_survives (test_workflow.WorkflowTests.test_failed_test_cannot_submit_and_retest_history_survives) ... ok
+test_human_review_required_and_corrections_recorded (test_workflow.WorkflowTests.test_human_review_required_and_corrections_recorded) ... ok
+test_invalid_date_rejected_without_creating_job (test_workflow.WorkflowTests.test_invalid_date_rejected_without_creating_job) ... ok
+test_recorded_test_cannot_precede_appointment_or_change_history (test_workflow.WorkflowTests.test_recorded_test_cannot_precede_appointment_or_change_history) ... ok
+test_reject_records_reason_and_blocks_later_approval (test_workflow.WorkflowTests.test_reject_records_reason_and_blocks_later_approval) ... ok
+test_retest_cannot_precede_failed_attempt_or_change_history (test_workflow.WorkflowTests.test_retest_cannot_precede_failed_attempt_or_change_history) ... ok
+test_seed_is_opt_in_and_idempotent (test_workflow.WorkflowTests.test_seed_is_opt_in_and_idempotent) ... ok
+test_stale_version_does_not_change_or_append_audit (test_workflow.WorkflowTests.test_stale_version_does_not_change_or_append_audit) ... ok
+test_submission_is_distinct_from_acceptance_and_cannot_close (test_workflow.WorkflowTests.test_submission_is_distinct_from_acceptance_and_cannot_close) ... ok
+test_text_limits_and_control_characters (test_workflow.WorkflowTests.test_text_limits_and_control_characters) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 1.020s
+
+OK

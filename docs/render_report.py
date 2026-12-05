@@ -94,6 +94,27 @@ def build_pdf(pages):
     print(filename)
     return filename
 
+def build_html(pages):
+    parts=["<!doctype html><html lang='en'><meta charset='utf-8'><title>Backflow Renew Final Solution Design Report</title><style>body{font:16px/1.5 Arial,sans-serif;margin:0;color:#111;background:#eee}.page{box-sizing:border-box;width:8.5in;min-height:11in;background:white;margin:20px auto;padding:.62in .64in}.page h1{font-size:25px;line-height:1.2;margin:0 0 18px}.page h2{font-size:18px;margin:16px 0 7px}p{margin:0 0 12px}table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0 16px}th,td{border:1px solid #d9d9d9;padding:9px;text-align:left;vertical-align:middle}th{background:#273645;color:white}tr:nth-child(even){background:#f2f4f6}figure{margin:10px 0;text-align:center}figure img{max-width:100%;object-fit:contain}figcaption{font-size:13px;text-align:left;margin:8px 0}pre{white-space:pre-wrap;font:14px/1.5 Consolas,monospace}.caption{font-size:13px}li{margin-bottom:9px}@media print{body{background:white}.page{margin:0;min-height:0;page-break-after:always}.page:last-child{page-break-after:auto}@page{size:letter;margin:0}}</style>"]
+    for page in pages:
+        parts.append("<section class='page'><h1>"+escape(page["title"])+"</h1>")
+        for e in page["elements"]:
+            t=e["type"]
+            if t in ("p","h","caption"):
+                tag="h2" if t=="h" else "p"
+                text=rich_text(e["text"]).replace('<link href=', '<a href=').replace(' color="#000000">','>').replace('</link>','</a>').replace('<br/>','<br>')
+                parts.append(f"<{tag} class='{t}'>{text}</{tag}>")
+            elif t=="code": parts.append("<pre>"+escape(e["text"])+"</pre>")
+            elif t=="list": parts.append("<ol>"+"".join("<li>"+escape(x)+"</li>" for x in e["items"])+"</ol>")
+            elif t=="image": parts.append(f"<figure><img alt='Backflow Renew technical model or prototype interface' src='{escape(e['path'])}' style='max-height:{e.get('max_height',500)}pt'></figure>")
+            elif t=="table":
+                parts.append("<table><thead><tr>"+"".join("<th>"+escape(x)+"</th>" for x in e["headers"])+"</tr></thead><tbody>"+"".join("<tr>"+"".join("<td>"+escape(str(x))+"</td>" for x in row)+"</tr>" for row in e["rows"])+"</tbody></table>")
+        parts.append("</section>")
+    parts.append("</html>")
+    (DOCS/"Final_Report.html").write_text("\n".join(parts),encoding="utf-8")
+    (DOCS/"report-content.json").write_text(json.dumps(pages,indent=2,ensure_ascii=False),encoding="utf-8")
+
 if __name__ == "__main__":
     pages=json.loads((DOCS/"report-content.json").read_text(encoding="utf-8"))
+    build_html(pages)
     build_pdf(pages)

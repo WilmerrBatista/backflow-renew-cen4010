@@ -1,0 +1,41 @@
+@startuml
+scale 2
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam ArrowColor #334155
+skinparam rectangleBorderColor #334155
+skinparam linetype ortho
+skinparam ranksep 28
+skinparam nodesep 40
+top to bottom direction
+
+rectangle "Case Trigger\nText notice / manual entry" as trigger #E4F1E8
+rectangle "Case Intake Service\nIMPLEMENTED: reviewed job creation" as intake #E4F1E8
+rectangle "Case Record + State Store\nPARTIAL: SQLite state and history\nNo owned-task / full registry model" as store #FFF0CD
+rectangle "Workflow Orchestrator\nPARTIAL: fixed transition guards\nNo GenAI candidate next steps" as rules #FFF0CD
+rectangle "Task + Queue Service\nPARTIAL: queue and action forms\nNo assigned task records" as queue #FFF0CD
+rectangle "Completed Case / Escalation\nPARTIAL: strict paid closeout\nNo automatic escalation" as done #FFF0CD
+rectangle "Deadline + SLA Monitor\nDEFERRED: no scheduled monitor\nDue dates are displayed only" as monitor #ECEFF3
+rectangle "Human Workbench\nIMPLEMENTED: review and forms\nActor labels are not sign-ins" as human #E4F1E8
+rectangle "Outcome + Audit Record\nIMPLEMENTED: local event history\nand deterministic summary" as audit #E4F1E8
+
+trigger --> intake
+intake --> store
+store --> rules
+rules --> queue
+queue --> done
+store .right.> monitor
+monitor .down.> rules
+queue <--> human
+human <--> audit
+
+legend bottom
+  Green: implemented responsibility in the local slice
+  Amber: part of the canonical responsibility
+  Gray / dotted links: deferred reference capability
+  Solid links: logical flow, not separate deployed services
+endlegend
+@enduml

@@ -1,6 +1,6 @@
 # Report source
 
-`report-content.json` is the editable content source for the final PDF. `Final_Report.html` provides a readable editable companion. Figures 1-4 have PlantUML sources, SVGs and PNGs under `diagrams/`. Screenshot files, when used, are under `screenshots/`.
+`report-content.json` is the single editable content source for the final PDF and HTML. `Final_Report.html` provides a readable companion. Figures 1-2 map the course's canonical roles and implementation status. Figures 3-6 are the separate UML component, class, sequence and state views. All six have PlantUML sources, SVGs and PNGs under `diagrams/`. Figure 7 is the retained synthetic-data browser screenshot under `screenshots/`.
 
 The application has no third-party Python dependencies. Rebuilding the report is a separate optional authoring step:
 
@@ -9,6 +9,8 @@ python -m pip install reportlab Pillow
 python docs/render_report.py
 ```
 
-This writes `docs/Backflow_Renew_Final_Report.pdf` using the same page structure and figure assets. Fonts can vary by operating system. Review the regenerated PDF visually before submission, especially after editing tables or replacing figures. Editing HTML alone does not update the JSON or PDF.
+This regenerates `docs/Final_Report.html` and `docs/Backflow_Renew_Final_Report.pdf` using the same content and figure assets. Fonts can vary by operating system. Review the regenerated PDF visually before submission, especially after editing tables or replacing figures. Editing HTML alone does not update the JSON or PDF.
+
+The December 5 revision adds the full original-requirement disposition and an alternatives comparison. It preserves the original November 24 test/model/browser evidence and labels any later regression run separately. See `a2-disposition.md` for the original baseline status, rather than inferring full acceptance from the narrower P01-P10 requirements.
 
 The report records substantial Codex assistance and distinguishes technical test evidence from student review, stakeholder validation and operational performance. Preserve those distinctions when revising it.

@@ -26,6 +26,17 @@ The Document Intelligence subset registers source text, requests source-linked c
 
 Course source: [Guide to Canonical Architectures for Agentic AI Pipelines](https://docs.google.com/document/d/1YPvpd1zmoCBtUJF3rHOzhIo6IFO-DXEguBZGuORa8NY/edit).
 
+The canonical views use the exact course role names and explicitly mark the implemented subset:
+
+- [Architecture 6 role/status view](diagrams/canonical-workflow.svg), [editable source](diagrams/canonical-workflow.puml)
+- [Architecture 1 role/status view](diagrams/canonical-document.svg), [editable source](diagrams/canonical-document.puml)
+
+Architecture 6's full reference includes GenAI preparation of candidate next steps. `RenewalService.transition` instead uses fixed rules. The state store has no complete ownership model, the queue has no independent task assignments, and the due-date display is not a scheduled SLA monitor. Dotted diagram paths indicate reference capabilities absent from the running application.
+
+For Architecture 1, retained text substitutes for an original-document repository, and pending draft candidates supply only part of the fact-store responsibility. There is no reusable knowledge index or GenAI Report Service. A separate deterministic export reads approved job history. The role view does not claim authenticated reviewer authority or complete canonical conformance.
+
+The supplied guide was reviewed again on December 5, 2026, including Architecture 1 on pages 2-3 and Architecture 6 on pages 12-13. See [the complete A2 requirement disposition](a2-disposition.md) for the wider baseline gaps.
+
 ## Deployment and code boundaries
 
 One Python process serves the browser and JSON HTTP API. One SQLite database retains application state. Ollama runs as a separate local process on its fixed loopback endpoint. The application needs no third-party Python packages. Its local language model has its own installation and resource requirements.
@@ -49,6 +60,12 @@ Intake, workflow and summary are logical responsibilities within `RenewalService
 - [UML state model](diagrams/job-state.svg), [editable source](diagrams/job-state.puml)
 
 The component model shows dependencies, the class model shows logical records and multiplicities, the sequence shows messages and alternative responses, and the state model shows guarded lifecycle changes. These separate views replace the earlier mixed-purpose diagrams.
+
+## Alternatives and the scope decision
+
+Assignments 1 and 2 considered improving a shared spreadsheet, configuring existing software and building a narrow companion. A spreadsheet remains a useful discovery baseline. The earlier reports identified Syncta and SwiftComply as domain alternatives; their current features, prices and fit were not re-evaluated for this revision. A business decision needs the same routine/retest/correction/billing cases tested across those options, an inventory of the business's current systems and actual cost quotations.
+
+The custom slice makes the source-review boundary, distinct submission/acceptance states, retained failed attempts and paid-closeout guards inspectable for coursework. It establishes no novel AI algorithm or unique commercial advantage. If configuration meets the confirmed need, configure rather than build. No target-business response, comparative trial, measured office-time reduction or willingness to pay is recorded.
 
 ## Invariants
 

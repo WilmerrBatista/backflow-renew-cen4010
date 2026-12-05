@@ -1,0 +1,38 @@
+@startuml
+scale 2
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam ArrowColor #334155
+skinparam rectangleBorderColor #334155
+skinparam linetype ortho
+skinparam ranksep 16
+skinparam nodesep 40
+top to bottom direction
+
+rectangle "API / CLI Ingestion\nPARTIAL: browser / HTTP text intake\nNo PDF / image ingestion" as ingest #FFF0CD
+rectangle "Document Store\nPARTIAL: retained text and filename\nNo original PDF / image repository" as source #FFF0CD
+rectangle "GenAI Extraction Service\nIMPLEMENTED: local Ollama adapter\nFive candidate fields + source quotes" as extract #E4F1E8
+rectangle "Knowledge / Fact Store\nPARTIAL: pending draft candidates\nNo reusable knowledge index" as facts #FFF0CD
+rectangle "Human Review Workbench\nIMPLEMENTED: compare, correct,\napprove or reject candidates" as review #E4F1E8
+rectangle "Authorized Reviewer /\nDecision Maker\nPARTIAL: operator decision\nNo authenticated staff roles" as reviewer #FFF0CD
+rectangle "GenAI Report Service\nDEFERRED: no model-written report" as report #ECEFF3
+rectangle "Prototype summary (separate)\nDeterministic stored-fact export\nNo model inference or approval" as summary #E4F1E8
+
+ingest --> source
+source --> extract
+extract --> facts
+facts --> review
+review --> reviewer
+review <.right.> report
+reviewer --> summary
+
+legend bottom
+  Green: implemented responsibility in the local slice
+  Amber: part of the canonical responsibility
+  Gray / dotted links: deferred reference capability
+  Solid links: implemented logical flow
+endlegend
+@enduml

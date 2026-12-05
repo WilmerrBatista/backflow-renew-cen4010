@@ -31,6 +31,10 @@ The saved real-model evaluation is `docs/ai-evaluation.json`. Its tiny synthetic
 
 ## Student review before submission
 
+On December 5, 2026, Codex reviewed the newly supplied Assignment 1/2 reports, grading criteria, canonical guide and instructor feedback against the existing final package. It added two canonical-role/status diagrams, the complete 20-row original-requirement disposition and an alternatives comparison, then revised the report source and presentation outline. These are documentation revisions. They do not add missing task ownership, GenAI next-step planning, authenticated roles, readiness or stakeholder validation. Original November 24 model and browser observations remain dated as such. A later saved automated rerun, when present, is a separate regression record.
+
+Codex then built the matching 10-slide editable PowerPoint because the earlier saved Slides deck could not open an editing session. It rendered every slide, corrected diagram text spacing and verified the saved native notes, source sections, editable tables, font policy and successful re-import. These are authoring checks, not a claim that the student reviewed the deck or that it was executed in native PowerPoint. The slide diagrams simplify the full report views; speaker notes identify the complete figures and omitted alternative branches.
+
 The following review requires the student and has not been represented as completed by Codex:
 
 - Run the full demo and inspect a failed test followed by a passing retest.
