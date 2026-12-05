@@ -66,3 +66,7 @@ At the student's request, Codex preserved the submitted PDF/package/receipt and 
 A separate three-page packet contains the submitted workflow, real synthetic demo excerpts and blank feedback fields for a reviewer with renewal experience. Creating or sending it establishes no stakeholder finding. No completed response has been received. The earlier student-reported read-through does not certify this new revision; replacement submission remains pending the student's review and confirmation.
 
 A returned sample feedback PDF identifies itself as a Claude-generated role-play. It is logged only as an AI design critique in `design-critique.md`. No reviewer identity, work experience, interview or stakeholder endorsement is inferred from it.
+
+## Later attributed written review
+
+The student later supplied a completed form naming M. Rivera and indicating PDF/source review and quote permission. The first two answers exactly reproduce the earlier AI sample. Codex asked whether the named reviewer personally reviewed the materials and confirmed that the answers reflect actual experience; the student answered yes. The report records that student-relayed confirmation and the AI draft reuse explicitly. Codex paraphrased the feedback and checked it against the code: appointment changes already exist, whereas no-access records, repairs, report corrections and flexible billing remain gaps. Codex did not contact the reviewer or claim an independently authored interview. The private original is unchanged and is not published wholesale.

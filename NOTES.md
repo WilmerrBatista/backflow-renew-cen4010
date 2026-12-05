@@ -22,3 +22,10 @@
 ## Returned sample feedback
 
 - The returned PDF explicitly labels its reviewer as an AI simulation. Kept stakeholder evidence pending. Recorded its exception-path ideas as unverified design questions; no fictional persona or workflow is represented as a real participant.
+
+## Attributed written response and design reconciliation
+
+- A later completed form names M. Rivera, records a December 5 PDF/source review and grants quote permission. After the earlier AI-answer overlap was raised explicitly, the student confirmed personal review and experiential accuracy. Preserved the original unchanged and recorded that provenance.
+- Changed the report from no response to one attributed written response with disclosed draft reuse. Kept the lack of live workflow observation, target-company validation, timed usability evidence and measured savings explicit.
+- Checked feedback against code instead of automatically accepting every gap: changing an appointment already exists and invalidates readiness; a separate no-access outcome does not. Report corrections, repair records, multi-assembly intake and independent billing remain priorities, not completed features.
+- Documentation only. Application code and raw 35-test/model/browser evidence remain unchanged.

@@ -54,3 +54,5 @@ The report and raw records distinguish November 24 tests/model/browser observati
 With a synthetic job Ready, open Office checklists and publish a new version for its utility with one added required item, a source reference and reason. The job returns to Scheduled; older checklist versions remain. Reopen the job and confirm the new list before testing. Changing appointment date, tester or gauge has the same fresh-review boundary. Synthetic references must remain clearly fictional; a passing recorded check is not an issuer's verification.
 
 The student-reported review applied to the earlier submitted report. This technical revision requires another personal read-through before replacing that submission. An outside review packet has been prepared, but no reply has been recorded.
+
+A later attributed written response is now recorded in `stakeholder-review.md`; earlier no-reply statements above describe the prior handoff. PDF/source review is not a live demo or the five-person usability target.

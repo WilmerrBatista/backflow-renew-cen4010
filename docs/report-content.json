@@ -57,7 +57,7 @@
       },
       {
         "type": "p",
-        "text": "The linked public review branch contains this revision and its setup instructions. The previously submitted version remains on main until a replacement is selected. This written PDF follows the live course instructions; no slide presentation is included. [2,8]"
+        "text": "The linked public branch contains this revision and its setup instructions. Earlier submitted versions remain preserved. This documentation update adds one attributed written review; application code and recorded test results are unchanged. This written PDF follows the live course instructions; no slide presentation is included. [2,8]"
       },
       {
         "type": "h",
@@ -65,7 +65,7 @@
       },
       {
         "type": "p",
-        "text": "The examples use synthetic notices and sample references. The app records what an operator enters; it does not check a utility decision, tester qualification, physical reading or payment with an outside service. No business interview, field pilot or measured saving has been completed."
+        "text": "The examples use synthetic notices and sample references. The app records what an operator enters; it does not check a utility decision, tester qualification, physical reading or payment with an outside service. One written PDF/source review is recorded with student-confirmed provenance and disclosed AI draft reuse. No business interview, field pilot or measured saving has been completed."
       },
       {
         "type": "p",
@@ -78,7 +78,7 @@
     "elements": [
       {
         "type": "p",
-        "text": "Assignment 2 proposed Catoe & Son Plumbing as a possible user. The problem to investigate is how office staff follow renewals when notices, appointments, test results, utility responses and billing references are kept in different places. That is still a hypothesis: there is no documented interview or observation of the company's internal workflow. This prototype demonstrates the proposed process without claiming the business has approved it. [1]"
+        "text": "Assignment 2 proposed Catoe & Son Plumbing as a possible user. The problem to investigate is how office staff follow renewals when notices, appointments, test results, utility responses and billing references are kept in different places. There is no documented interview or observation of that company's internal workflow. A separate office coordinator's written review supports further investigation and identifies gaps, but does not establish that Catoe & Son has approved the app. [9] [1]"
       },
       {
         "type": "h",
@@ -728,7 +728,61 @@
       },
       {
         "type": "p",
-        "text": "The AI adapter did not change in this revision. The earlier three-notice evaluation and December 5 cold rehearsal remain separate evidence; they have not been relabeled as new model tests. No stakeholder response has been received."
+        "text": "The AI adapter did not change in this revision. The earlier three-notice evaluation and December 5 cold rehearsal remain separate evidence; they have not been relabeled as new model tests. A later written PDF/source review is recorded separately on the next page; it is not part of this agent-operated browser run."
+      }
+    ]
+  },
+  {
+    "title": "Validation evidence: written stakeholder review",
+    "elements": [
+      {
+        "type": "p",
+        "text": "M. Rivera returned a written form dated December 5. He reports six years as an office coordinator at a two-tester backflow company in Florida. The form indicates PDF and source-code review, with permission to quote. It does not indicate a live demo or discussion. This is one attributed review, not a timed usability study. [9]"
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Feedback, paraphrased",
+          "Design response"
+        ],
+        "rows": [
+          [
+            "Readiness and separate utility acceptance fit the core process.",
+            "Keep these boundaries. This is workflow commentary, not verification of real credentials, tests or acceptance."
+          ],
+          [
+            "Important exceptions include multiple assemblies, no-access visits, repairs and returned reports.",
+            "The app already reschedules and rechecks readiness. Separate visit/repair records and the correction/version loop remain gaps."
+          ],
+          [
+            "Billing can happen before acceptance or stay unpaid afterward.",
+            "The current paid-closeout-only slice is too narrow for those cases. Separate invoice and payment state remains a priority."
+          ],
+          [
+            "Existing spreadsheet/portal or domain-tool processes would remain preferable until gaps improve.",
+            "Do not call the response an endorsement. Test the same exception cases before choosing to build or configure."
+          ]
+        ],
+        "widths": [
+          0.46,
+          0.54
+        ]
+      },
+      {
+        "type": "h",
+        "text": "Provenance and assistance"
+      },
+      {
+        "type": "p",
+        "text": "The first two answers reuse the earlier AI sample word for word. After this was raised, the student confirmed that the named reviewer personally reviewed the materials and confirmed the answers reflect his actual experience. The response is attributed with that disclosure; it is not presented as an independently authored interview or an observation by Codex."
+      },
+      {
+        "type": "h",
+        "text": "What this evidence changes"
+      },
+      {
+        "type": "p",
+        "text": "The project now records one written response and concrete priorities. It still has no observed target-company workflow, five-reviewer/60-second study, measured savings or business deployment. This review covered source commit 4348b5e; software and the 35-test evidence are unchanged. docs/stakeholder-review.md retains the source hash and detailed response."
       }
     ]
   },
@@ -870,7 +924,7 @@
       },
       {
         "type": "p",
-        "text": "Unfinished A2 features include OCR, report correction versions, deadline monitoring, task ownership, unpaid or nonbillable closeout, reopening, a full customer/property registry, accounting links and business metrics. There is also no documented target-business feedback or measured operating benefit."
+        "text": "Unfinished A2 features include OCR, report correction versions, deadline monitoring, task ownership, unpaid or nonbillable closeout, reopening, a full customer/property registry, accounting links and business metrics. One written review is now recorded, but no target-business pilot or measured operating benefit is established."
       },
       {
         "type": "h",
@@ -894,11 +948,11 @@
       },
       {
         "type": "p",
-        "text": "The next step toward a real pilot is stakeholder discovery and a review of existing tools. That should guide identity controls, external credential validation, utility correction handling and backup-restore tests. A larger notice set and actual operator sessions are needed before estimating extraction accuracy or time savings."
+        "text": "The next step toward a real pilot is a live workflow observation and a comparison of existing tools using the reviewer's exception cases. That should guide identity controls, external credential validation, utility correction handling and backup-restore tests. A larger notice set and actual operator sessions are needed before estimating extraction accuracy or time savings."
       },
       {
         "type": "p",
-        "text": "A returned sample form explicitly identifies its reviewer as an AI role-play. It is considered an AI design critique, not stakeholder evidence. Its hypothetical comments do not establish a real workflow, business need or endorsement; docs/design-critique.md records that distinction."
+        "text": "The earlier simulated form remains an AI critique. The later attributed response reuses two sample answers. After that overlap was raised, I confirmed that the reviewer personally reviewed the materials and said the answers reflect his experience. The report discloses this provenance instead of calling it an independently authored interview. [9]"
       }
     ]
   },
@@ -919,8 +973,8 @@
         "rows": [
           [
             "Problem Reality (20)",
-            "A1/A2 public-domain rationale, proposed stakeholder and bounded synthetic workflow.",
-            "No stakeholder reply, interview, observed office workflow or validated demand. Public facts alone do not establish this business need."
+            "A1/A2 rationale and one attributed PDF/source review from a respondent reporting office coordination experience. Provenance and AI draft reuse are disclosed. [9]",
+            "One written response does not establish target-company demand, a live workflow observation, field adoption or measured impact. The student relays confirmation; no independent employment check was performed."
           ],
           [
             "Originality (20)",
@@ -950,7 +1004,7 @@
       },
       {
         "type": "p",
-        "text": "The revised diagrams use the course's canonical role names. Separate sequence and state diagrams explain behavior, and the appendix shows how the final scope differs from Assignment 2. Missing features and stakeholder evidence remain identified rather than being presented as finished."
+        "text": "The revised diagrams use the course's canonical role names. Separate sequence and state diagrams explain behavior, and the appendix shows how the final scope differs from Assignment 2. The written review now contributes specific criticism. Missing features, the review's provenance and the remaining lack of field or usability evidence stay explicit."
       },
       {
         "type": "h",
@@ -996,6 +1050,10 @@
       {
         "type": "p",
         "text": "[8] FAU Canvas. CEN4010 - Final Project, course 200354, assignment 2825865. Checked December 5 2026. Due Sunday, December 6 at 11:59 PM. File upload accepts PDF and MP4; assignment text says Submit as a PDF. https://canvas.fau.edu/courses/200354/assignments/2825865"
+      },
+      {
+        "type": "p",
+        "text": "[9] M. Rivera, written workflow review dated December 5, 2026. Reported role: office coordinator, two-tester backflow company, six years. PDF/source review and permission to quote are indicated. Supplied by the student, who confirmed personal review and experiential accuracy after AI draft overlap was identified. Original retained unchanged; paraphrase, provenance and design response: docs/stakeholder-review.md."
       }
     ]
   },
@@ -1028,6 +1086,10 @@
           [
             "docs/readiness-* and NOTES.md",
             "Current 35-test run, actual browser observations/raw API evidence, per-attempt summary and iteration decisions."
+          ],
+          [
+            "docs/stakeholder-review.md",
+            "Attributed written feedback, reviewed source snapshot, disclosed AI draft reuse and responses to identified gaps. Original PDF retained locally unchanged."
           ],
           [
             "docs/example-closeout-summary.txt",

@@ -8,7 +8,7 @@ The implemented workflow is:
 
 A failed test moves the job to `Needs retest`. A passing retest is required before submission. Every test attempt remains in the record. Utility submission and utility acceptance are separate events.
 
-This readiness revision is a review candidate. The earlier Canvas submission remains preserved while the revised report and stakeholder evidence are reviewed. It does not claim that every deferred A2 feature is now built.
+The readiness revision was submitted in Canvas on December 5 at 5:54 PM. A later documentation update records one attributed written review, including its provenance and AI draft reuse. Earlier submissions remain preserved. It does not claim that every deferred A2 feature is now built.
 
 ## Start the prototype
 
@@ -92,7 +92,7 @@ This is a single-operator synthetic-data prototype that binds to loopback. Actor
 
 Implemented: plain-text notice intake, review and rejection, source-linked AI candidates, duplicate detection, persistent jobs, guarded state transitions, test/retest history, separate utility acceptance, billing and next-date evidence, version checks, audit trail, queue filters, deterministic closeout summaries, recorded tester/gauge readiness, immutable office-checklist versions and change-triggered rechecks.
 
-Deferred from Assignment 2: production authentication and roles, external credential/calibration verification, report-file versioning, OCR/PDF ingestion, utility APIs, payment processing, automated reminders, multi-company tenancy, formal backup recovery, role enforcement, production monitoring and stakeholder evaluation. Dates, references and payment assertions require human verification. A record of a reference does not prove the external event occurred.
+Deferred from Assignment 2: production authentication and roles, external credential/calibration verification, report-file versioning, OCR/PDF ingestion, utility APIs, payment processing, automated reminders, multi-company tenancy, formal backup recovery, role enforcement, production monitoring and broader stakeholder/usability evaluation. Dates, references and payment assertions require human verification. A record of a reference does not prove the external event occurred.
 
 The student must review the written report and running prototype and be able to explain the code and diagrams before submission. Most initial code, documentation, diagrams and agent-run tests were created with Codex assistance. See `docs/ai-assistance.md` for the contribution and review record.
 
@@ -113,3 +113,7 @@ The prototype is demonstrated locally. A running local application is not a publ
 ## Verified submission format
 
 The [live final-project instructions](https://docs.google.com/document/d/1ebZ1NEFpfzSrfttllNwwwBEoKR1Xn9xQQelDL-CLuzA/edit), checked with the FAU account on December 5, explicitly exclude slide presentations. Submit the written report PDF, which contains the GitHub link and documented local run path. Slide artifacts from an earlier preparation draft are excluded from this package. Canvas accepts PDF/MP4 and directs submission as a PDF. The repository is public so the instructor can open the report link without an invitation. Reliable local run instructions provide prototype access; a localhost link alone does not give another computer access to the running server.
+
+## Written stakeholder review
+
+One returned PDF/source review is recorded in `docs/stakeholder-review.md`. The student reports the named reviewer personally confirmed the answers after AI sample overlap was raised. The record discloses that reuse and distinguishes document/source review from hands-on usability testing. The respondent identifies exception handling and flexible billing as gaps and does not endorse deployment. Application code and dated test evidence are unchanged.
