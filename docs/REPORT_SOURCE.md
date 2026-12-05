@@ -20,3 +20,5 @@ The live Google Doc and Canvas assignment were verified with the FAU account on 
 The later readiness revision adds P11/FR-03, the Ready state, a pure rules module, versioned checklists, current test evidence and a clearly labeled synthetic screenshot excerpt. It preserves the submitted baseline outside this working copy and does not record a new student read-through or stakeholder reply.
 
 The later evidence revision adds one written stakeholder-review page, updates the Problem Reality discussion and preserves the respondent's criticism. Attribution, student-relayed confirmation and reuse of AI draft text are explicit. It adds no software capability or new student read-through claim.
+
+The source audit separates A1/A2 student proposals, the final instructor brief and the rubric. The report labels earlier NFR targets and uses a concise AI disclosure without removing the detailed assistance record.

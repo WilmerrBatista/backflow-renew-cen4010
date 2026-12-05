@@ -70,3 +70,7 @@ A returned sample feedback PDF identifies itself as a Claude-generated role-play
 ## Later attributed written review
 
 The student later supplied a completed form naming M. Rivera and indicating PDF/source review and quote permission. The first two answers exactly reproduce the earlier AI sample. Codex asked whether the named reviewer personally reviewed the materials and confirmed that the answers reflect actual experience; the student answered yes. The report records that student-relayed confirmation and the AI draft reuse explicitly. Codex paraphrased the feedback and checked it against the code: appointment changes already exist, whereas no-access records, repairs, report corrections and flexible billing remain gaps. Codex did not contact the reviewer or claim an independently authored interview. The private original is unchanged and is not published wholesale.
+
+## Concise disclosure and reviewer clarification
+
+The student clarified that Rivera reviewed the prepared materials and added his own input. The report credits him as the human reviewer and separates that from AI-assisted preparation of the project and packet. Matching draft wording is retained in the provenance record without labeling the person or all his feedback as AI-generated. The report now uses one concise AI disclosure; this longer process history remains available for traceability.

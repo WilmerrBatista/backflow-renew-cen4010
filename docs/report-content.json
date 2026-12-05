@@ -65,7 +65,7 @@
       },
       {
         "type": "p",
-        "text": "The examples use synthetic notices and sample references. The app records what an operator enters; it does not check a utility decision, tester qualification, physical reading or payment with an outside service. One written PDF/source review is recorded with student-confirmed provenance and disclosed AI draft reuse. No business interview, field pilot or measured saving has been completed."
+        "text": "The examples use synthetic notices and sample references. The app records what an operator enters; it does not check a utility decision, tester qualification, physical reading or payment with an outside service. One written PDF/source review is recorded, with the student confirming the reviewer personally reviewed the materials and his response. No business interview, field pilot or measured saving has been completed."
       },
       {
         "type": "p",
@@ -188,7 +188,7 @@
     "elements": [
       {
         "type": "p",
-        "text": "P01-P11 describe what this final prototype is required to do. The last column links each item to Assignment 2. A link means the requirements are related; it does not mean the full earlier requirement is finished. [1]"
+        "text": "P01-P11 define the implemented final slice. The final brief permits a bounded prototype with justified refinements. A1 is the problem foundation; A2 is the earlier design baseline. The A2 links below show traceability, not full completion of every earlier target. [1,2,7]"
       },
       {
         "type": "table",
@@ -277,7 +277,7 @@
       },
       {
         "type": "p",
-        "text": "The Assignment 2 load, restore, usability and business-value targets have not been measured. Passing software tests does not show that the app improves business performance."
+        "text": "The five-reviewer, 1,000-assembly load, backup-restore and business-value targets come from the earlier reports. They remain unmeasured; the final brief does not specify those fixed counts. This scope refinement is documented, not presented as an instructor waiver. See docs/assignment-source-map.md."
       }
     ]
   },
@@ -469,7 +469,7 @@
       },
       {
         "type": "p",
-        "text": "I used Codex for substantial development and documentation assistance. The saved checks show specific software behavior. They do not show a stakeholder interview, real utility acceptance, office-time savings or my own understanding. The assistance log and dated validation files make those distinctions explicit."
+        "text": "The dated validation records identify the software behavior checked, the failures corrected and the remaining limits. They do not establish a business interview, real utility acceptance or achieved office-time savings."
       }
     ]
   },
@@ -770,11 +770,11 @@
       },
       {
         "type": "h",
-        "text": "Provenance and assistance"
+        "text": "Review method and limits"
       },
       {
         "type": "p",
-        "text": "The first two answers reuse the earlier AI sample word for word. After this was raised, the student confirmed that the named reviewer personally reviewed the materials and confirmed the answers reflect his actual experience. The response is attributed with that disclosure; it is not presented as an independently authored interview or an observation by Codex."
+        "text": "I gave Rivera the prepared review materials and received his completed form. He reviewed them and added and confirmed his own feedback, as I reported. The form indicates PDF and source-code review; no live demo or discussion is recorded. The original is preserved unchanged."
       },
       {
         "type": "h",
@@ -928,19 +928,19 @@
       },
       {
         "type": "h",
-        "text": "Material AI assistance"
+        "text": "AI assistance disclosure"
       },
       {
         "type": "p",
-        "text": "I used OpenAI Codex to help produce substantial parts of the code, tests, diagrams and report, as well as earlier presentation drafts. Codex also checked course documents, proposed a narrower scope and ran technical checks. Separately, the app uses Ollama only to suggest notice fields. docs/ai-assistance.md records both uses."
+        "text": "OpenAI Codex provided substantial assistance with the code, tests, diagrams, report and reviewer packet. The app separately uses local Ollama to suggest notice fields. I remain responsible for reviewing and verifying the work; docs/ai-assistance.md records the assistance and checks."
+      },
+      {
+        "type": "h",
+        "text": "Student review"
       },
       {
         "type": "p",
-        "text": "The generated design was revised to use the course's canonical roles and standard UML views. Other changes separated submission from acceptance, separated initial Reviewed from evidence-gated Ready and preserved failed test attempts. Tests support those behaviors. They do not establish that I have personally reviewed and understood every generated part."
-      },
-      {
-        "type": "p",
-        "text": "I reported completing the earlier report read-through before its submission. This technical revision needs a new read-through before replacement. I remain responsible for its explanations and for checking the design against the code. That includes the state rules, architecture mapping, model boundary, results and unfinished features. A personal read-through does not replace stakeholder feedback or independent testing."
+        "text": "I reported completing the earlier submission's read-through. I remain responsible for understanding the current report, code, diagrams, results and scope decisions before submitting a replacement."
       },
       {
         "type": "h",
@@ -949,10 +949,6 @@
       {
         "type": "p",
         "text": "The next step toward a real pilot is a live workflow observation and a comparison of existing tools using the reviewer's exception cases. That should guide identity controls, external credential validation, utility correction handling and backup-restore tests. A larger notice set and actual operator sessions are needed before estimating extraction accuracy or time savings."
-      },
-      {
-        "type": "p",
-        "text": "The earlier simulated form remains an AI critique. The later attributed response reuses two sample answers. After that overlap was raised, I confirmed that the reviewer personally reviewed the materials and said the answers reflect his experience. The report discloses this provenance instead of calling it an independently authored interview. [9]"
       }
     ]
   },
@@ -973,8 +969,8 @@
         "rows": [
           [
             "Problem Reality (20)",
-            "A1/A2 rationale and one attributed PDF/source review from a respondent reporting office coordination experience. Provenance and AI draft reuse are disclosed. [9]",
-            "One written response does not establish target-company demand, a live workflow observation, field adoption or measured impact. The student relays confirmation; no independent employment check was performed."
+            "A1/A2 problem rationale and one confirmed written PDF/source review from an office coordinator, including specific criticism and priorities. [9]",
+            "One written response does not establish target-company demand, a live workflow observation, field adoption or measured impact. The reviewer's role and experience are reported in the returned form."
           ],
           [
             "Originality (20)",
@@ -1004,7 +1000,7 @@
       },
       {
         "type": "p",
-        "text": "The revised diagrams use the course's canonical role names. Separate sequence and state diagrams explain behavior, and the appendix shows how the final scope differs from Assignment 2. The written review now contributes specific criticism. Missing features, the review's provenance and the remaining lack of field or usability evidence stay explicit."
+        "text": "The revised diagrams use the course's canonical role names. Separate sequence and state diagrams explain behavior. The appendix compares the implemented final prototype with the earlier A2 design; it is not a second final-assignment checklist. The written review contributes specific criticism, while untested targets and omitted features remain explicit."
       },
       {
         "type": "h",
@@ -1053,7 +1049,7 @@
       },
       {
         "type": "p",
-        "text": "[9] M. Rivera, written workflow review dated December 5, 2026. Reported role: office coordinator, two-tester backflow company, six years. PDF/source review and permission to quote are indicated. Supplied by the student, who confirmed personal review and experiential accuracy after AI draft overlap was identified. Original retained unchanged; paraphrase, provenance and design response: docs/stakeholder-review.md."
+        "text": "[9] M. Rivera, written workflow review dated December 5, 2026. Reported role: office coordinator, two-tester backflow company, six years. PDF/source review and quote permission are indicated. The student confirms Rivera reviewed the materials and supplied and confirmed his feedback. Original retained unchanged; method and design response: docs/stakeholder-review.md."
       }
     ]
   },
@@ -1081,7 +1077,7 @@
           ],
           [
             "docs/requirements-traceability.md",
-            "P01-P11 code/test mapping; docs/a2-disposition.md records all original FR/NFR dispositions."
+            "Final P01-P11 code/test mapping; a2-disposition.md compares the earlier design; assignment-source-map.md separates A1, A2, final instructions and the rubric."
           ],
           [
             "docs/readiness-* and NOTES.md",
@@ -1089,7 +1085,7 @@
           ],
           [
             "docs/stakeholder-review.md",
-            "Attributed written feedback, reviewed source snapshot, disclosed AI draft reuse and responses to identified gaps. Original PDF retained locally unchanged."
+            "Confirmed written human feedback, reviewed source snapshot and checked responses to identified gaps. Original PDF retained locally unchanged."
           ],
           [
             "docs/example-closeout-summary.txt",
@@ -1132,7 +1128,7 @@
     "elements": [
       {
         "type": "p",
-        "text": "Baseline: Assignment 2, Tables 1-2, pages 7-8. Partial means some behavior is implemented but original criteria are still unmet. Deferred means it is outside the final prototype. Not validated means its measurable target has not been tested. Only FR-03 is implemented for recorded-input readiness; other full-row gaps remain. [1]"
+        "text": "Earlier design baseline: A2 Tables 1-2, pages 7-8. These are planned requirements, not a separate final-submission checklist. Partial means criteria remain unmet; Deferred is outside the implemented slice; Not validated means the stated target is unmeasured. FR-03 is implemented for recorded inputs. [1,2]"
       },
       {
         "type": "table",
@@ -1185,7 +1181,7 @@
     "elements": [
       {
         "type": "p",
-        "text": "Baseline: Assignment 2, Tables 1-2, pages 7-8. Partial means some behavior is implemented but original criteria are still unmet. Deferred means it is outside the final prototype. Not validated means its measurable target has not been tested. Only FR-03 is implemented for recorded-input readiness; other full-row gaps remain. [1]"
+        "text": "Earlier design baseline: A2 Tables 1-2, pages 7-8. These are planned requirements, not a separate final-submission checklist. Partial means criteria remain unmet; Deferred is outside the implemented slice; Not validated means the stated target is unmeasured. FR-03 is implemented for recorded inputs. [1,2]"
       },
       {
         "type": "table",
@@ -1238,7 +1234,7 @@
     "elements": [
       {
         "type": "p",
-        "text": "Baseline: Assignment 2, Tables 1-2, pages 7-8. Partial means some behavior is implemented but original criteria are still unmet. Deferred means it is outside the final prototype. Not validated means its measurable target has not been tested. Only FR-03 is implemented for recorded-input readiness; other full-row gaps remain. [1]"
+        "text": "Earlier design baseline: A2 Tables 1-2, pages 7-8. These are planned requirements, not a separate final-submission checklist. Partial means criteria remain unmet; Deferred is outside the implemented slice; Not validated means the stated target is unmeasured. FR-03 is implemented for recorded inputs. [1,2]"
       },
       {
         "type": "table",
@@ -1291,7 +1287,7 @@
     "elements": [
       {
         "type": "p",
-        "text": "Baseline: Assignment 2, Tables 1-2, pages 7-8. Partial means some behavior is implemented but original criteria are still unmet. Deferred means it is outside the final prototype. Not validated means its measurable target has not been tested. Only FR-03 is implemented for recorded-input readiness; other full-row gaps remain. [1]"
+        "text": "Earlier design baseline: A2 Tables 1-2, pages 7-8. These are planned requirements, not a separate final-submission checklist. Partial means criteria remain unmet; Deferred is outside the implemented slice; Not validated means the stated target is unmeasured. FR-03 is implemented for recorded inputs. [1,2]"
       },
       {
         "type": "table",

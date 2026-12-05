@@ -29,3 +29,10 @@
 - Changed the report from no response to one attributed written response with disclosed draft reuse. Kept the lack of live workflow observation, target-company validation, timed usability evidence and measured savings explicit.
 - Checked feedback against code instead of automatically accepting every gap: changing an appointment already exists and invalidates readiness; a separate no-access outcome does not. Report corrections, repair records, multi-assembly intake and independent billing remain priorities, not completed features.
 - Documentation only. Application code and raw 35-test/model/browser evidence remain unchanged.
+
+## Assignment-source audit and disclosure wording
+
+- Re-read the complete supplied A1 (9 pages), A2 (20 pages), Final Project brief and grading criteria. A1 and A2 are student reports, distinct from the final instructor brief. Added `assignment-source-map.md` and the A1-to-A2 NFR mapping.
+- The five-reviewer target occurs in A1 NFR-05 and A2 NFR-06; the final brief states no fixed participant count. Kept the earlier target unmeasured rather than turning it into a final submission prerequisite or claiming it was waived.
+- Kept A1/A2's 24-cycle plan distinct from 24 historical or 35 current automated tests. Prior feature gaps remain traceable and can affect grading even with a justified bounded final scope.
+- Reduced the report's AI disclosure to one short paragraph and credited Rivera separately for his confirmed human feedback. Preserved the original returned PDF and the detailed assistance/provenance history. No code or raw test record changed.

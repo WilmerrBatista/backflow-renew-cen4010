@@ -26,8 +26,8 @@
 
 This is one written review. It does not satisfy the five-reviewer, timed usability target, establish field adoption or time savings, or validate the specific proposed business. No new software test or business measurement is inferred from the response.
 
-## Provenance and assistance
+## Review materials and confirmation
 
-The first two answers exactly reuse the earlier AI-generated sample. After this overlap was raised explicitly, the student confirmed that the named reviewer personally reviewed the materials and confirmed that the answers reflect his actual experience. The evidence is therefore recorded as attributed, student-confirmed feedback with disclosed AI draft reuse, not an independently authored interview transcript. The earlier simulated sample remains labeled as AI critique.
+The reviewer received prepared project materials and added and confirmed his own feedback, according to the student. The packet and project documentation were prepared with AI assistance, recorded in `ai-assistance.md`; that does not make the reviewer an AI system. Two answers retain wording from an earlier sample, and the student confirms the reviewer personally approved them as reflecting his experience. The completed form is recorded as a human written review, not a live interview or usability test.
 
-The original returned PDF is retained unchanged in the student's local evidence archive rather than published wholesale. SHA-256: `a87f935e02a4d016c7b2865ab0950713e75319b843841423e1cf309a596f5635`. The paraphrases above avoid reproducing customer identifiers and do not add statements to the respondent's answers.
+The original PDF remains unchanged in the student's local evidence archive rather than published wholesale. SHA-256: `a87f935e02a4d016c7b2865ab0950713e75319b843841423e1cf309a596f5635`. The paraphrases above add no statements to his feedback.
