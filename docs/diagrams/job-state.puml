@@ -6,18 +6,22 @@ skinparam defaultFontSize 16
 hide empty description
 state "Reviewed" as Reviewed
 state "Scheduled" as Scheduled
+state "Ready" as Ready
 state "Needs retest" as Retest
 state "Tested" as Tested
 state "Submitted" as Submitted
 state "Accepted" as Accepted
 state "Closed" as Closed
-[*] --> Reviewed : approve\n[reviewed fields valid]
-Reviewed --> Scheduled : schedule\n[date and technician]
-Scheduled --> Retest : record_test\n[fail and reportRef]
-Retest --> Scheduled : schedule\n[date and technician]
-Scheduled --> Tested : record_test\n[pass and reportRef]
-Tested --> Submitted : submit\n[utility receipt]
-Submitted --> Accepted : accept\n[acceptance reference]
-Accepted --> Closed : close [invoiceRef and paid\nand nextDue > due]
+[*] --> Reviewed : approve [reviewed fields valid]
+Reviewed --> Scheduled : schedule [date + tester]
+Scheduled --> Ready : check_readiness\n[recorded criteria pass]
+Scheduled --> Scheduled : review [blocked]
+Ready --> Scheduled : change date / tester / gauge\nor publish checklist version
+Ready --> Retest : record_test\n[fail + report + readiness on test day]
+Retest --> Scheduled : schedule retest\n[date >= prior attempt]
+Ready --> Tested : record_test\n[pass + report + readiness on test day]
+Tested --> Submitted : submit [receipt]
+Submitted --> Accepted : accept [reference]
+Accepted --> Closed : close [invoice + paid\nand nextDue > due]
 Closed --> [*]
 @enduml

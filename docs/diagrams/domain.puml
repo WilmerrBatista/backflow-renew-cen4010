@@ -5,54 +5,49 @@ skinparam defaultFontName Arial
 skinparam defaultFontSize 16
 hide methods
 class NoticeDraft {
-  id: identifier
-  source_text: text
-  filename: text
-  provider: text
-  model: text
+  source_text, filename
+  provider, model
   status: pending | approved | rejected
 }
 class FieldCandidate {
-  field: allowlisted name
-  value: text
-  evidence: source excerpt
+  field, value, source_excerpt
 }
 class RenewalJob {
-  id: identifier
-  assembly_id: text
-  property_name: text
-  address: text
-  utility: text
-  due_date: date
-  status: JobState
-  version: integer
-  acceptance_reference: text
-  invoice_reference: text
-  paid: boolean
-  next_due_date: date
+  assembly_id, due_date
+  status, version
+  scheduled_date, tester, gauge_id
+  acceptance, invoice, paid, next_due
 }
 class TestAttempt {
-  tested_date: date
-  result: pass | fail
-  report_reference: text
-  actor: text
+  tested_date, result, report_reference
+  tester, gauge_id, actor
+}
+class ReadinessCheck {
+  service_date, ready, reasons
+  credential / calibration evidence
+  evaluated_at, actor
+}
+class OfficeChecklist {
+  utility_key, version
+  required_items, reference, reason
+  created_at, actor
 }
 class AuditEvent {
-  timestamp: UTC time
-  actor: text
-  action: text
-  details: structured value
+  timestamp, actor, action, details
 }
-NoticeDraft "1" *-- "0..5" FieldCandidate : proposes
-NoticeDraft "1" -- "0..1" RenewalJob : creates after approval
+NoticeDraft "1" *-- "0..5" FieldCandidate
+NoticeDraft "1" -- "0..1" RenewalJob : approval
 RenewalJob "1" *-- "0..*" TestAttempt : retains
-RenewalJob "1" *-- "1..*" AuditEvent : records
-note bottom of RenewalJob
-Unique (assembly_id, due_date)
-Version guards each state update.
+RenewalJob "1" *-- "0..*" ReadinessCheck : history
+RenewalJob "1" *-- "1..*" AuditEvent
+TestAttempt "1" *-- "1" ReadinessCheck : evidence snapshot
+ReadinessCheck "0..*" --> "0..1" OfficeChecklist : recorded version
+note bottom of OfficeChecklist
+Published versions are immutable.
+Missing current checklist blocks Ready.
 end note
-note bottom of TestAttempt
-Attempts append. Retesting preserves
-the earlier failed result.
+note bottom of RenewalJob
+Unique (assembly_id, due_date).
+Version guards each change.
 end note
 @enduml

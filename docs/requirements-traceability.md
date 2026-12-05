@@ -1,6 +1,6 @@
 # Prototype requirements traceability
 
-These P identifiers define the final implemented slice. They are narrower than Assignment 2's FR and NFR baseline. Test names below refer to `tests/test_workflow.py`. Actual results are retained in `docs/validation-results.json` rather than inferred from the existence of a test.
+These P identifiers define the final implemented slice. They are narrower than Assignment 2's FR and NFR baseline. Test names refer to `tests/test_workflow.py` and `tests/test_readiness.py`. Current actual results are retained in `docs/readiness-validation-results.json`; `docs/validation-results.json` preserves the historical run rather than inferred from the existence of a test.
 
 | ID | Implementation | Automated or observed evidence | Related earlier requirement |
 | --- | --- | --- | --- |
@@ -15,9 +15,11 @@ These P identifiers define the final implemented slice. They are narrower than A
 | P09 Version and audit integrity | `BEGIN IMMEDIATE`, version check, state/event transaction | `test_stale_version_does_not_change_or_append_audit`; `test_complete_workflow_persists_audited_evidence` reopens the database | NFR-03 and NFR-04 subset |
 | P10 Evidence summary | `RenewalService.summary`; summary API; browser export | Normal lifecycle checks outstanding work and payment summary; browser export review | FR-10 subset |
 
+| P11 Recorded readiness before testing | Pure `evaluate`, `check_readiness`, versioned checklist publication and test-date recheck | 11 readiness/API tests cover expiry boundaries, changed appointment/tester/gauge/checklist, missing evidence, restart and rejected-write integrity; retained browser walkthrough | FR-03 recorded-input acceptance |
+
 ## AI boundary evidence
 
-The [complete Assignment 2 disposition](a2-disposition.md) accounts for all ten original FRs and all ten NFRs. Its statuses apply to each full original requirement. The P identifiers above remain the narrower implemented slice. No original FR/NFR is represented as fully accepted on the basis of these tests.
+The [complete Assignment 2 disposition](a2-disposition.md) accounts for all ten original FRs and all ten NFRs. Its statuses apply to each full original requirement. The P identifiers above remain the narrower implemented slice. FR-03 is supported for its recorded-input criteria. This does not establish issuer verification, professional qualification or full acceptance of other FR/NFR rows.
 
 - Grounded candidates and removal of unsupported text: `test_grounded_fields_retained_unsupported_value_removed`.
 - Unexpected response types: `test_invalid_schema_and_field_types`.
@@ -28,6 +30,6 @@ The [complete Assignment 2 disposition](a2-disposition.md) accounts for all ten 
 
 ## Scope not evaluated as complete
 
-The implementation does not claim authenticated staff roles, tester/gauge readiness, unknown-date task management, full 30/60/90-day owned follow-up, report correction versions, unpaid/nonbillable closure, closed-job reopening, cost/contribution metrics, PDF/image OCR or production integrations. The A2 five-user load, restore, five-person usability and office-time improvement targets remain unmeasured.
+The implementation does not claim authenticated staff roles, external credential verification, unknown-date task management, full 30/60/90-day owned follow-up, report correction versions, unpaid/nonbillable closure, closed-job reopening, cost/contribution metrics, PDF/image OCR or production integrations. The A2 five-user load, restore, five-person usability and office-time improvement targets remain unmeasured.
 
 The HTTP suite exercises headers, host/origin rejection, invalid JSON/types, oversized requests, path confinement and unknown endpoints. Those tests do not constitute a penetration test or production security certification.

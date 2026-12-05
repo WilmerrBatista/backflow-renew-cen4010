@@ -12,11 +12,11 @@
       },
       {
         "type": "p",
-        "text": "Backflow Renew is my local web prototype for following a backflow service job from a renewal notice to paid closeout. The operator checks any AI suggestions before creating a job. After that, server rules control which actions are allowed and save the evidence entered at each step."
+        "text": "Backflow Renew is my local web prototype for following a backflow service job from a renewal notice to paid closeout. The operator checks AI suggestions before creating a job. Server rules then control readiness, testing, utility acceptance and billing evidence."
       },
       {
         "type": "p",
-        "text": "For the final project, I focused the larger Assignment 2 proposal on one working flow. The app uses Python, SQLite and a browser interface. A local Ollama model can suggest five fields from a notice. Manual entry is available if the model is unavailable or returns invalid data."
+        "text": "This revision adds the A2 readiness checks: recorded tester credentials, gauge calibration, service dates and versioned office checklists. Python, SQLite and the browser remain the core stack. Optional local Ollama suggests five notice fields; manual entry remains available."
       },
       {
         "type": "h",
@@ -30,8 +30,8 @@
         ],
         "rows": [
           [
-            "Public source repository",
-            "https://github.com/WilmerrBatista/backflow-renew-cen4010"
+            "Readiness revision source",
+            "https://github.com/WilmerrBatista/backflow-renew-cen4010/tree/readiness-review"
           ],
           [
             "Running prototype / local run path",
@@ -43,7 +43,7 @@
           ],
           [
             "Automated validation",
-            "24 tests. Recorded result: 24 passed, 0 failures, 0 errors. See repository validation evidence."
+            "35 tests; 35 passed, 0 failures/errors in the readiness revision. Original 24-test evidence is retained separately."
           ],
           [
             "Design sources",
@@ -57,7 +57,7 @@
       },
       {
         "type": "p",
-        "text": "The public repository contains the source and local setup instructions. The reviewer can open it without an invitation and run the app on their own computer. This written PDF follows the live course instructions; no slide presentation is included. [2,8]"
+        "text": "The linked public review branch contains this revision and its setup instructions. The previously submitted version remains on main until a replacement is selected. This written PDF follows the live course instructions; no slide presentation is included. [2,8]"
       },
       {
         "type": "h",
@@ -69,7 +69,7 @@
       },
       {
         "type": "p",
-        "text": "This revision addresses the Assignment 2 feedback. Two diagrams map the app to the course's canonical architectures and show the missing parts. Four UML views explain the components, data, intake sequence and job states. The appendix accounts for every original FR/NFR, including unfinished work. [1-4,6-7]"
+        "text": "This readiness revision follows the Assignment 2 feedback. Two diagrams map the app to the course's canonical architectures and show the missing parts. Four UML views explain the components, data, intake sequence and job states. The appendix accounts for every original FR/NFR, including unfinished work. [1-4,6-7]"
       }
     ]
   },
@@ -119,7 +119,7 @@
       },
       {
         "type": "p",
-        "text": "The final prototype covers less than the original mandatory feature list. It stores one job for each assembly and due date instead of a full customer, property and asset registry. It also has no credential or gauge-calibration module. A new job is therefore called Reviewed, since scheduling it does not establish that a tester is ready or qualified."
+        "text": "The final prototype covers less than the original mandatory feature list. It stores one job for each assembly and due date rather than a full customer, property and asset registry. Approval creates Reviewed. A separate readiness module checks entered credential and calibration evidence against the service date and current checklist before Ready; it does not verify professional qualification with an issuer."
       },
       {
         "type": "p",
@@ -188,7 +188,7 @@
     "elements": [
       {
         "type": "p",
-        "text": "P01-P10 describe what this final prototype is required to do. The last column links each item to Assignment 2. A link means the requirements are related; it does not mean the full earlier requirement is finished. [1]"
+        "text": "P01-P11 describe what this final prototype is required to do. The last column links each item to Assignment 2. A link means the requirements are related; it does not mean the full earlier requirement is finished. [1]"
       },
       {
         "type": "table",
@@ -225,7 +225,7 @@
           ],
           [
             "P05",
-            "Allow only defined state transitions with required evidence and valid test chronology.",
+            "Allow only defined state transitions with readiness, required evidence and valid test chronology.",
             "Transition guards, chronology and normal-path tests.",
             "FR04-07"
           ],
@@ -282,6 +282,68 @@
     ]
   },
   {
+    "title": "Requirement Analysis: readiness",
+    "elements": [
+      {
+        "type": "p",
+        "text": "P11 restores the recorded-input readiness rule from A2 FR-03. It is a separate gate after scheduling, before any test can be recorded. The app evaluates entered evidence; it does not certify a person, gauge or official checklist."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Input or change",
+          "Required behavior"
+        ],
+        "rows": [
+          [
+            "Tester credential",
+            "Identity matches the selected tester; source reference and validity dates cover the service day."
+          ],
+          [
+            "Gauge calibration",
+            "Gauge identity matches the appointment; reference and validity dates cover the service day."
+          ],
+          [
+            "Office checklist",
+            "The latest version for the utility must exist. Every required item and source-review confirmation must be recorded."
+          ],
+          [
+            "Date / tester / gauge change",
+            "Re-evaluate the new context and require fresh source review; return to Scheduled."
+          ],
+          [
+            "New checklist version",
+            "Keep the old version; atomically recheck pending jobs for that utility. A stale version cannot publish over it."
+          ],
+          [
+            "Test / retest",
+            "Recheck the actual service date. Save each attempt with its own readiness snapshot; retain earlier failures."
+          ]
+        ],
+        "widths": [
+          0.29,
+          0.71
+        ]
+      },
+      {
+        "type": "h",
+        "text": "Date rule"
+      },
+      {
+        "type": "p",
+        "text": "Validity begins and ends inclusively. A credential valid through December 15 passes on December 15 and fails on December 16. Missing, reversed or expired inputs block Ready. Named blockers are shown so the operator can correct the record."
+      },
+      {
+        "type": "h",
+        "text": "Acceptance evidence"
+      },
+      {
+        "type": "p",
+        "text": "tests/test_readiness.py contains 11 readiness/API tests, including before/on/after expiry, changed inputs, stale checklist/job writes and restart persistence. The actual December 5 result and browser observations are retained separately from historical evidence."
+      }
+    ]
+  },
+  {
     "title": "Solution design: components",
     "elements": [
       {
@@ -299,7 +361,7 @@
       },
       {
         "type": "p",
-        "text": "server.py starts the app. backflow/http.py handles routes and HTTP checks, while backflow/ai.py calls Ollama. All job changes go through the domain service. The model has no tools for changing a job or advancing its status."
+        "text": "server.py starts the app. backflow/http.py handles routes and HTTP checks; backflow/ai.py calls Ollama. The domain service uses the pure backflow/readiness.py rules. All job changes go through server rules. The model has no tools for changing a job."
       }
     ]
   },
@@ -317,11 +379,11 @@
       },
       {
         "type": "p",
-        "text": "SQLite has three tables: drafts, jobs and events. The jobs table stores identity, status and version columns alongside a JSON payload. A unique key combines a case-insensitive assembly identifier with its due date. Approving a draft creates at most one job. Rejecting it creates none."
+        "text": "SQLite has four tables: drafts, jobs, events and checklists. Checklists use a utility/version key; older versions remain. Job JSON retains readiness checks and test snapshots. A unique assembly/due-date key prevents duplicate cycles. Approving a draft creates at most one job; rejection creates none."
       },
       {
         "type": "p",
-        "text": "Approval saves the reviewer label and any changes to the suggested values. Each later command adds an event with an actor label, time and relevant values. New test attempts are appended, so a later pass does not erase an earlier failure. Names are entered by the operator; they do not prove identity, and the audit storage is not tamper-evident."
+        "text": "Each test attempt keeps its own tester, gauge and readiness evidence, including source references and checklist version. New rules recheck pending work without rewriting completed attempts. Events retain actor labels and changes. Labels do not prove identity, and local storage is not tamper-evident."
       }
     ]
   },
@@ -357,7 +419,7 @@
       },
       {
         "type": "p",
-        "text": "A failed test moves the job to Needs retest and keeps the failed attempt. The operator must schedule another attempt and record a pass before submission. Submitted and Accepted are separate states. Closed is final in this version; handling later utility corrections or reopening a job needs more work."
+        "text": "Scheduled becomes Ready only after the recorded readiness checks pass. A changed appointment, tester, gauge or office checklist requires review again. Test recording rechecks the actual service date. Failure retains the attempt and requires another scheduled, reviewed retest. Submission and acceptance stay separate; Closed still has no reopening action."
       }
     ]
   },
@@ -366,7 +428,7 @@
     "elements": [
       {
         "type": "p",
-        "text": "The implementation turns the larger A2 proposal into one local flow that can be demonstrated with synthetic records. HTTP handling, business rules and the optional model adapter are separate modules. SQLite saves each job change with its event in one transaction. P01-P10 define the final prototype scope; the appendix shows the gaps against the original requirements."
+        "text": "The implementation turns the larger A2 proposal into one local flow that can be demonstrated with synthetic records. HTTP handling, business rules and the optional model adapter are separate modules. SQLite saves each job change with its event in one transaction. P01-P11 define the final prototype scope; the appendix shows the gaps against the original requirements."
       },
       {
         "type": "table",
@@ -377,7 +439,11 @@
         "rows": [
           [
             "State and authority boundaries",
-            "Use Reviewed because readiness is not verified. Keep submission separate from acceptance. Require accepted status, recorded payment, invoice reference and a later next due date before closeout. Transition tests check these guards."
+            "Approval creates Reviewed. Readiness separately gates Ready using recorded sources and the current office checklist. Submission, acceptance and paid closeout remain distinct guarded actions."
+          ],
+          [
+            "Readiness revision",
+            "Added pure evidence/date rules, immutable checklist versions and change-triggered rechecks. Each test retains its own proof. Eleven new readiness/API tests and a synthetic browser retest path support the change."
           ],
           [
             "Retest and chronology integrity",
@@ -426,6 +492,10 @@
             "Return the queue or current job with history."
           ],
           [
+            "GET /api/checklists; POST /api/checklists",
+            "Read retained lists or publish the next office version with source, reason, actor and expected version. Recheck pending work atomically."
+          ],
+          [
             "POST /api/notices/extract or /manual",
             "Create a pending draft. AI path requires an available configured local model."
           ],
@@ -449,7 +519,7 @@
       },
       {
         "type": "p",
-        "text": "A stale job version returns HTTP 409, so the operator must refresh before trying again. Invalid dates or missing fields return HTTP 400. An unavailable model returns HTTP 503; an invalid model response returns HTTP 502. The operator can switch to the clearly labeled manual entry path."
+        "text": "A stale job version returns HTTP 409, so the operator must refresh before trying again. Invalid input returns HTTP 400. A blocked readiness review saves named blockers; test recording is denied until Ready and rechecks the actual date. An unavailable model returns HTTP 503; an invalid model response returns HTTP 502. The operator can switch to the clearly labeled manual entry path."
       },
       {
         "type": "h",
@@ -482,7 +552,7 @@
     "elements": [
       {
         "type": "p",
-        "text": "The original validation was run on November 24, 2026, on Windows with Python, SQLite and local Ollama. Automated tests use temporary databases. Controlled model responses exercise error and validation branches. The real-model evaluation is recorded separately."
+        "text": "Historical validation was run on November 24. The December 5 readiness revision passed 35/35 tests on Windows/Python 3.12.16. The original files remain separate. Automated tests use temporary databases. Controlled model responses exercise error and validation branches. The real-model evaluation is recorded separately."
       },
       {
         "type": "table",
@@ -493,7 +563,7 @@
         "rows": [
           [
             "Automated test suite",
-            "24 tests; 24 passed, 0 failures, 0 errors. Individual test timings are retained in docs/validation-results.json."
+            "Current revision: 35 passed, 0 failures/errors; docs/readiness-validation-results.json. Historical suite: 24/24; docs/validation-results.json."
           ],
           [
             "Human review and duplication",
@@ -501,7 +571,7 @@
           ],
           [
             "Normal lifecycle",
-            "Reviewed, Scheduled, Tested, Submitted, Accepted and Closed are exercised in order with their required evidence."
+            "Reviewed, Scheduled, Ready, Tested, Submitted, Accepted and Closed are exercised in order with their required evidence."
           ],
           [
             "Failure and stale writes",
@@ -516,7 +586,7 @@
             "Input/host/origin/path controls and persistent state are covered by the recorded tests."
           ],
           [
-            "Browser workflow",
+            "Historical browser workflow",
             "Completed AI intake, human approval, failed test and passing retest, submission, separate acceptance and paid closeout. Closed version 8 persisted after reload. Source edits cleared old candidates; an oversized import was rejected, manual draft rejection worked and queue search/status filtering returned the expected case. Summary retained in docs/example-closeout-summary.txt."
           ],
           [
@@ -539,7 +609,7 @@
       },
       {
         "type": "p",
-        "text": "The 24 automated checks are not the same as the 24 business scenarios planned in A2. A separate December 5 rerun passed all 24 automated tests; docs/validation-rerun-2026-12-05.txt saves the command and output. The browser review and three-notice model evaluation remain dated November 24. The next page records a separate December 5 model check."
+        "text": "The 35 current checks are not the 24 business scenarios planned in A2. A separate December 5 rerun passed all 24 automated tests; docs/validation-rerun-2026-12-05.txt saves the command and output. The browser review and three-notice model evaluation remain dated November 24. The next page records a separate December 5 model check."
       }
     ]
   },
@@ -605,6 +675,90 @@
     ]
   },
   {
+    "title": "Validation evidence: readiness revision",
+    "elements": [
+      {
+        "type": "p",
+        "text": "Codex operated the browser with the fictional Harbor Offices record on December 5. This checks specific UI/API behavior; it is not a stakeholder session or a usability study. No real credential, test, utility decision or payment was represented."
+      },
+      {
+        "type": "table",
+        "headers": [
+          "Observed case",
+          "Actual result"
+        ],
+        "rows": [
+          [
+            "Expired credential",
+            "Scheduled version 3; named expiry blocker. Changing the expiry to cover the appointment day produced Ready version 4."
+          ],
+          [
+            "Appointment changed",
+            "Moving the appointment beyond expiry returned the job to Scheduled. Restoring the date still required a fresh review."
+          ],
+          [
+            "Checklist changed",
+            "Published version 2, retained version 1 and rechecked one pending job. Previously Ready work returned to Scheduled version 8."
+          ],
+          [
+            "Failed attempt / retest",
+            "Failure stayed in history. A new appointment needed renewed credential evidence and current checklist review before the passing retest."
+          ],
+          [
+            "Closeout / reload",
+            "Separate submission and acceptance led to paid Closed version 16 with next due December 1, 2027. Reload preserved both attempts."
+          ],
+          [
+            "Export / automated regression",
+            "The browser downloaded the summary. All 35 automated checks passed with zero failures/errors."
+          ]
+        ],
+        "widths": [
+          0.29,
+          0.71
+        ]
+      },
+      {
+        "type": "h",
+        "text": "Retained evidence"
+      },
+      {
+        "type": "p",
+        "text": "docs/readiness-browser-validation.json contains timestamped observations; readiness-workflow-observed.json retains the final API record. The original browser download is unchanged. readiness-summary-expanded.txt adds each attempt's own credential/calibration references after the summary improvement. NOTES.md records the decisions and iteration."
+      },
+      {
+        "type": "p",
+        "text": "The AI adapter did not change in this revision. The earlier three-notice evaluation and December 5 cold rehearsal remain separate evidence; they have not been relabeled as new model tests. No stakeholder response has been received."
+      }
+    ]
+  },
+  {
+    "title": "Validation evidence: visible readiness blocker",
+    "elements": [
+      {
+        "type": "p",
+        "text": "The captured browser view shows the expired-credential case before correction. The job stays Scheduled and offers Check readiness; it cannot record a test yet."
+      },
+      {
+        "type": "image",
+        "path": "screenshots/readiness-expired-excerpt.png",
+        "max_height": 430
+      },
+      {
+        "type": "caption",
+        "text": "Figure 8. Unaltered-value crop of the actual synthetic browser screenshot. Only the page surroundings were cropped for readability. The complete screenshot is docs/screenshots/readiness-expired.jpg."
+      },
+      {
+        "type": "p",
+        "text": "The later closeout and checklist-history screens are retained separately as readiness-closeout.jpg and checklist-versions.jpg. The audit and attempt data preserve the transition from this blocker to a reviewed retest and closeout."
+      },
+      {
+        "type": "p",
+        "text": "A passing recorded-input check means the entered references and dates meet these rules. It does not independently verify the underlying documents or establish professional qualification."
+      }
+    ]
+  },
+  {
     "title": "How does the system work?",
     "elements": [
       {
@@ -632,7 +786,7 @@
         "items": [
           "Open a sample notice. Request AI suggestions and compare every suggested field with its source quotation.",
           "Approve a corrected draft. Show that the new job is Reviewed and that a duplicate cycle is rejected.",
-          "Schedule a technician, record a failed result, schedule again and record a passing retest. Show both attempts.",
+          "Schedule a tester and gauge. Review credential/calibration references, validity dates and all current office-checklist items. Show an expired source blocking Ready, then a valid review. Record failure, reschedule, repeat readiness and record a pass; both attempts remain.",
           "Record submission, then acceptance. Show that submission alone cannot close the job.",
           "Record invoice reference, payment and a later next due date. Close the job and download its evidence summary."
         ]
@@ -644,7 +798,7 @@
       },
       {
         "type": "caption",
-        "text": "Figure 7. AI intake captured in the browser using synthetic records. The completed case and downloaded summary are retained in docs/screenshots/closeout.jpg and docs/example-closeout-summary.txt."
+        "text": "Figure 7. Historical AI intake captured in the browser using synthetic records. The completed case and downloaded summary are retained in docs/screenshots/closeout.jpg and docs/example-closeout-summary.txt."
       }
     ]
   },
@@ -676,7 +830,7 @@
           [
             "Custom companion prototype",
             "Makes reviewed source intake, separate submission/acceptance, retained retests and guarded paid closeout inspectable in code.",
-            "Demonstrated on synthetic fixtures. Still needs stakeholder fit, security/readiness controls and an operating-cost comparison before a pilot."
+            "Demonstrated on synthetic fixtures. Still needs stakeholder fit, authenticated security controls and verified operational inputs and an operating-cost comparison before a pilot."
           ]
         ],
         "widths": [
@@ -716,7 +870,7 @@
       },
       {
         "type": "p",
-        "text": "Unfinished A2 features include credential and gauge checks, OCR, report correction versions, deadline monitoring, task ownership, unpaid or nonbillable closeout, reopening, a full customer/property registry, accounting links and business metrics. There is also no documented target-business feedback or measured operating benefit."
+        "text": "Unfinished A2 features include OCR, report correction versions, deadline monitoring, task ownership, unpaid or nonbillable closeout, reopening, a full customer/property registry, accounting links and business metrics. There is also no documented target-business feedback or measured operating benefit."
       },
       {
         "type": "h",
@@ -728,11 +882,11 @@
       },
       {
         "type": "p",
-        "text": "The generated design was revised to use the course's canonical roles and standard UML views. Other changes separated submission from acceptance, replaced Ready with Reviewed and preserved failed test attempts. Tests support those behaviors. They do not establish that I have personally reviewed and understood every generated part."
+        "text": "The generated design was revised to use the course's canonical roles and standard UML views. Other changes separated submission from acceptance, separated initial Reviewed from evidence-gated Ready and preserved failed test attempts. Tests support those behaviors. They do not establish that I have personally reviewed and understood every generated part."
       },
       {
         "type": "p",
-        "text": "I completed a read-through of this report before submission. I remain responsible for its explanations and for checking the design against the code. That includes the state rules, architecture mapping, model boundary, results and unfinished features. A personal read-through does not replace stakeholder feedback or independent testing."
+        "text": "I reported completing the earlier report read-through before its submission. This technical revision needs a new read-through before replacement. I remain responsible for its explanations and for checking the design against the code. That includes the state rules, architecture mapping, model boundary, results and unfinished features. A personal read-through does not replace stakeholder feedback or independent testing."
       },
       {
         "type": "h",
@@ -740,7 +894,11 @@
       },
       {
         "type": "p",
-        "text": "The next step toward a real pilot is stakeholder discovery and a review of existing tools. That should guide identity controls, readiness checks, utility correction handling and backup-restore tests. A larger notice set and actual operator sessions are needed before estimating extraction accuracy or time savings."
+        "text": "The next step toward a real pilot is stakeholder discovery and a review of existing tools. That should guide identity controls, external credential validation, utility correction handling and backup-restore tests. A larger notice set and actual operator sessions are needed before estimating extraction accuracy or time savings."
+      },
+      {
+        "type": "p",
+        "text": "A returned sample form explicitly identifies its reviewer as an AI role-play. It is considered an AI design critique, not stakeholder evidence. Its hypothetical comments do not establish a real workflow, business need or endorsement; docs/design-critique.md records that distinction."
       }
     ]
   },
@@ -771,13 +929,13 @@
           ],
           [
             "Documentation (30)",
-            "Canonical role/status views, separate UML structure and behavior, all 20 A2 dispositions, P01-P10 traceability and assistance record.",
+            "Canonical role/status views, separate UML structure and behavior, all 20 A2 dispositions, P01-P11 traceability and assistance record.",
             "The student remains responsible for explaining the design and code. A personal read-through does not establish a stakeholder review or independent usability validation."
           ],
           [
             "Technical (30)",
-            "Running local workflow, 24 automated tests, three-notice real local-model evaluation, retained browser and closeout evidence.",
-            "Original performance/usability/recovery targets and deferred roles/readiness/corrections are unproven. Synthetic success does not establish a production system."
+            "Running local workflow, 35 automated tests and a separate readiness browser path, three-notice real local-model evaluation, retained browser and closeout evidence.",
+            "Original performance/usability/recovery targets and deferred roles/corrections and external verification are unproven. Synthetic success does not establish a production system."
           ]
         ],
         "widths": [
@@ -865,7 +1023,11 @@
           ],
           [
             "docs/requirements-traceability.md",
-            "P01-P10 code/test mapping; docs/a2-disposition.md records all original FR/NFR dispositions."
+            "P01-P11 code/test mapping; docs/a2-disposition.md records all original FR/NFR dispositions."
+          ],
+          [
+            "docs/readiness-* and NOTES.md",
+            "Current 35-test run, actual browser observations/raw API evidence, per-attempt summary and iteration decisions."
           ],
           [
             "docs/example-closeout-summary.txt",
@@ -908,7 +1070,7 @@
     "elements": [
       {
         "type": "p",
-        "text": "Baseline: Assignment 2, Tables 1-2, pages 7-8. Partial means some behavior is implemented but original criteria are still unmet. Deferred means it is outside the final prototype. Not validated means its measurable target has not been tested. None of these rows claims full A2 completion. [1]"
+        "text": "Baseline: Assignment 2, Tables 1-2, pages 7-8. Partial means some behavior is implemented but original criteria are still unmet. Deferred means it is outside the final prototype. Not validated means its measurable target has not been tested. Only FR-03 is implemented for recorded-input readiness; other full-row gaps remain. [1]"
       },
       {
         "type": "table",
@@ -929,9 +1091,9 @@
             "Keep workflow navigation. P04 and browser evidence; outreach management deferred."
           ],
           [
-            "FR-03<br/>Deferred",
-            "No readiness calculation.<br/><br/>Remaining: Tester credentials, gauge calibration, versioned checklist and change-triggered rechecks are absent.",
-            "No verified readiness inputs. Use Reviewed instead of Ready; no readiness pass claimed."
+            "FR-03<br/>Implemented<br/>(recorded inputs)",
+            "Credential/calibration identities, references and inclusive validity dates; service date and versioned checklist gate Ready. Changes rerun checks.<br/><br/>Limit: Operator-entered sources; no issuer verification.",
+            "P11: expiry boundaries, changed inputs/rules and blocked testing. 11 added readiness/API tests plus the observed browser retest path."
           ],
           [
             "FR-04<br/>Partial",
@@ -952,7 +1114,7 @@
       },
       {
         "type": "p",
-        "text": "P01-P10 describe the final prototype. docs/requirements-traceability.md links them to code and named tests. docs/a2-disposition.md records all original requirements. Narrowing the scope does not mean the original Must criteria were waived."
+        "text": "P01-P11 describe the final prototype. docs/requirements-traceability.md links them to code and named tests. docs/a2-disposition.md records all original requirements. Narrowing the scope does not mean the original Must criteria were waived."
       }
     ]
   },
@@ -961,7 +1123,7 @@
     "elements": [
       {
         "type": "p",
-        "text": "Baseline: Assignment 2, Tables 1-2, pages 7-8. Partial means some behavior is implemented but original criteria are still unmet. Deferred means it is outside the final prototype. Not validated means its measurable target has not been tested. None of these rows claims full A2 completion. [1]"
+        "text": "Baseline: Assignment 2, Tables 1-2, pages 7-8. Partial means some behavior is implemented but original criteria are still unmet. Deferred means it is outside the final prototype. Not validated means its measurable target has not been tested. Only FR-03 is implemented for recorded-input readiness; other full-row gaps remain. [1]"
       },
       {
         "type": "table",
@@ -993,7 +1155,7 @@
           ],
           [
             "FR-10<br/>Partial",
-            "Deterministic summary of source, cycle, attempts, references, outstanding steps and history.<br/><br/>Remaining: Missing readiness and report versions; no authenticated manager gate or prescribed Draft/Final review lifecycle.",
+            "Deterministic summary with per-attempt readiness, references and outstanding work.<br/><br/>Remaining: Missing report-file versions; no authenticated manager gate or prescribed Draft/Final review lifecycle.",
             "Export implemented facts only. P10; retained example summary and lifecycle test."
           ]
         ],
@@ -1005,7 +1167,7 @@
       },
       {
         "type": "p",
-        "text": "P01-P10 describe the final prototype. docs/requirements-traceability.md links them to code and named tests. docs/a2-disposition.md records all original requirements. Narrowing the scope does not mean the original Must criteria were waived."
+        "text": "P01-P11 describe the final prototype. docs/requirements-traceability.md links them to code and named tests. docs/a2-disposition.md records all original requirements. Narrowing the scope does not mean the original Must criteria were waived."
       }
     ]
   },
@@ -1014,7 +1176,7 @@
     "elements": [
       {
         "type": "p",
-        "text": "Baseline: Assignment 2, Tables 1-2, pages 7-8. Partial means some behavior is implemented but original criteria are still unmet. Deferred means it is outside the final prototype. Not validated means its measurable target has not been tested. None of these rows claims full A2 completion. [1]"
+        "text": "Baseline: Assignment 2, Tables 1-2, pages 7-8. Partial means some behavior is implemented but original criteria are still unmet. Deferred means it is outside the final prototype. Not validated means its measurable target has not been tested. Only FR-03 is implemented for recorded-input readiness; other full-row gaps remain. [1]"
       },
       {
         "type": "table",
@@ -1058,7 +1220,7 @@
       },
       {
         "type": "p",
-        "text": "P01-P10 describe the final prototype. docs/requirements-traceability.md links them to code and named tests. docs/a2-disposition.md records all original requirements. Narrowing the scope does not mean the original Must criteria were waived."
+        "text": "P01-P11 describe the final prototype. docs/requirements-traceability.md links them to code and named tests. docs/a2-disposition.md records all original requirements. Narrowing the scope does not mean the original Must criteria were waived."
       }
     ]
   },
@@ -1067,7 +1229,7 @@
     "elements": [
       {
         "type": "p",
-        "text": "Baseline: Assignment 2, Tables 1-2, pages 7-8. Partial means some behavior is implemented but original criteria are still unmet. Deferred means it is outside the final prototype. Not validated means its measurable target has not been tested. None of these rows claims full A2 completion. [1]"
+        "text": "Baseline: Assignment 2, Tables 1-2, pages 7-8. Partial means some behavior is implemented but original criteria are still unmet. Deferred means it is outside the final prototype. Not validated means its measurable target has not been tested. Only FR-03 is implemented for recorded-input readiness; other full-row gaps remain. [1]"
       },
       {
         "type": "table",
@@ -1099,8 +1261,8 @@
           ],
           [
             "NFR-10<br/>Partial",
-            "HTTP, domain and AI modules are separate; retained workflow tests exercise allowed and denied paths.<br/><br/>Remaining: No readiness module, versioned utility checklists, complete branch coverage proof or tagged acceptance release.",
-            "Keep the modular slice. Twenty-four passing tests do not establish all original branch criteria."
+            "HTTP, domain, readiness and AI modules are separate; office-checklist versions are retained; retained workflow tests exercise allowed and denied paths.<br/><br/>Remaining: No complete branch coverage proof or tagged acceptance release.",
+            "Keep the modular slice. Thirty-five passing tests do not establish all original branch criteria."
           ]
         ],
         "widths": [
@@ -1111,7 +1273,7 @@
       },
       {
         "type": "p",
-        "text": "P01-P10 describe the final prototype. docs/requirements-traceability.md links them to code and named tests. docs/a2-disposition.md records all original requirements. Narrowing the scope does not mean the original Must criteria were waived."
+        "text": "P01-P11 describe the final prototype. docs/requirements-traceability.md links them to code and named tests. docs/a2-disposition.md records all original requirements. Narrowing the scope does not mean the original Must criteria were waived."
       }
     ]
   }

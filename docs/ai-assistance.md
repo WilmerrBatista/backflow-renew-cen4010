@@ -58,3 +58,11 @@ On December 5, Codex edited the final report at the student's request for shorte
 Before upload on December 5, the student stated that the read-through was complete and authorized uploading the report. This is a record of that statement, not an independent assessment of understanding, a new student test run or stakeholder feedback.
 
 The student also authorized making the course project accessible to the professor. The live course instructions do not require a private repository. Codex inspected the current file set and six-commit history for credential patterns, environment files and local databases. No matches were found in the checked text/documents; diagrams and screenshots use synthetic project data. This check is not a guarantee that any scanner can find every possible secret. After the student completed GitHub email verification, Codex changed only this CEN4010 repository to public and verified anonymous access. The report and README were updated to match. The separate voice-bot challenge was not changed.
+
+## Post-submission readiness revision, December 5
+
+At the student's request, Codex preserved the submitted PDF/package/receipt and built readiness checks in a separate working copy. Codex wrote the pure rules, persistence/API/UI changes and 11 additional acceptance tests, ran the 35-test suite, and operated the synthetic browser walkthrough. Codex also revised the diagrams, report and traceability. These activities are AI assistance, not an independent stakeholder review or proof of student understanding.
+
+A separate three-page packet contains the submitted workflow, real synthetic demo excerpts and blank feedback fields for a reviewer with renewal experience. Creating or sending it establishes no stakeholder finding. No completed response has been received. The earlier student-reported read-through does not certify this new revision; replacement submission remains pending the student's review and confirmation.
+
+A returned sample feedback PDF identifies itself as a Claude-generated role-play. It is logged only as an AI design critique in `design-critique.md`. No reviewer identity, work experience, interview or stakeholder endorsement is inferred from it.

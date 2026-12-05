@@ -1,29 +1,12 @@
-# Final project handoff
+# Readiness revision handoff
 
-The current submission is the written PDF report plus the GitHub project. No slide presentation is included. The student reported completing a read-through before upload. The repository is public, and anonymous access was verified. A Canvas submission receipt is still required.
+The original PDF was submitted in Canvas on December 5 at 4:31 PM and its downloaded attachment matched the preserved local report. This working copy is a later readiness revision. It has not replaced that submission.
 
-## Requirements verified December 5, 2026
+- The live deadline displayed in Canvas is Sunday, December 6 at 11:59 PM. Required format is a written PDF with GitHub source and a reproducible prototype run path; no slide presentation.
+- Review the revised PDF and changes to Ready, checklist versions and per-test evidence. The student's earlier read-through applies to the submitted baseline.
+- Current local validation: 35/35 automated checks and a separately recorded synthetic browser walkthrough. Preserve all dated raw records.
+- The public repository must expose the exact reviewed revision and readable setup instructions. A review branch is separate from the submitted main branch until final selection.
+- If an outside reviewer returns feedback, record their actual role, date, method and observations with permission. Sending a blank packet does not establish validation. Do not convert document review into claimed hands-on testing.
+- After the student confirms the replacement, update GitHub/report consistently, upload the reviewed PDF to Canvas and verify the new downloaded attachment and receipt. Preserve the original receipt.
 
-- [Canvas assignment](https://canvas.fau.edu/courses/200354/assignments/2825865): CEN4010 - Final Project, 100 points. Due **Sunday, December 6 at 11:59 PM**, as displayed in Canvas.
-- Canvas accepts **PDF and MP4** uploads and explicitly says **Submit as a PDF**.
-- The [live course document](https://docs.google.com/document/d/1ebZ1NEFpfzSrfttllNwwwBEoKR1Xn9xQQelDL-CLuzA/edit) specifies a Solution Design Report PDF, GitHub source and a running prototype with a deployment, recorded demonstration or reliable local run instructions.
-- The live document explicitly excludes slide presentations and says grading focuses mostly on the PDF report and GitHub. It does not require an MP4 merely because Canvas accepts that extension.
-
-## Prepared materials
-
-- `Backflow_Renew_Final_Report.pdf`: current written report using the required headings, with early architecture diagrams and a complete original-requirement appendix.
-- Repository: https://github.com/WilmerrBatista/backflow-renew-cen4010
-- `DEMO_GUIDE.md`: setup, normal and exception paths, code responsibilities and student review prompts.
-- `validation-results.json`, `ai-evaluation.json`, `validation-rerun-2026-12-05.txt` and `rehearsal-ai-check-2026-12-05.json`: distinct dated evidence records.
-- `ai-assistance.md`: material assistance, rejected/revised outputs and the student-reported read-through.
-- The source ZIP is a backup/local distribution package. Canvas's accepted file types do not include ZIP or PPTX.
-
-## Before pressing Submit
-
-1. Student-reported check: the read-through was completed before authorizing upload. This records the student's statement, not an independent assessment of understanding or a claim of additional test execution. The student remains responsible for the code, diagrams and explanations.
-2. Access check: the student authorized making this course repository public. Public visibility and anonymous GitHub API access were verified on December 5. No invitation is needed to view the source. This change applies only to the CEN4010 repository.
-3. Check that the PDF opens and that its GitHub and local-run instructions are present. A localhost URL works only on the machine running the server; the README supplies the reproducible setup path.
-4. Upload the current PDF to the Canvas assignment. Include an MP4 only if you choose to provide useful demonstration evidence or receive a separate instructor requirement. Do not upload a slide presentation.
-5. Complete the submission, reopen it, verify the attached PDF and submitted timestamp, and save a receipt/screenshot. This preparation process has not submitted the assignment to Canvas.
-
-The prototype still has no authenticated staff roles, tester/gauge readiness, complete report-correction lifecycle or validated stakeholder demand. Those limitations are disclosed rather than represented as completed work.
+Still outside this revision: authentication/roles, PDF/image OCR, report correction/versioning, task ownership, unpaid/nonbillable closure, reopening, formal recovery/load/usability targets and demonstrated business benefit. Readiness checks use entered sources; they do not verify credentials with an issuer.

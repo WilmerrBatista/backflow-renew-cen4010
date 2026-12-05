@@ -11,8 +11,10 @@ python docs/render_report.py
 
 This regenerates `docs/Final_Report.html` and `docs/Backflow_Renew_Final_Report.pdf` using the same content and figure assets. Fonts can vary by operating system. Review the regenerated PDF visually before submission, especially after editing tables or replacing figures. Editing HTML alone does not update the JSON or PDF.
 
-The December 5 revision adds the full original-requirement disposition and an alternatives comparison. It preserves the original November 24 test/model/browser evidence and labels any later regression run separately. See `a2-disposition.md` for the original baseline status, rather than inferring full acceptance from the narrower P01-P10 requirements.
+The December 5 revision adds the full original-requirement disposition and an alternatives comparison. It preserves the original November 24 test/model/browser evidence and labels any later regression run separately. See `a2-disposition.md` for the original baseline status, rather than inferring full acceptance from the narrower P01-P11 requirements.
 
 The report records substantial Codex assistance and distinguishes technical test evidence from student review, stakeholder validation and operational performance. Preserve those distinctions when revising it.
 
 The live Google Doc and Canvas assignment were verified with the FAU account on December 5. The current PDF follows the specified written-report sections, places canonical architecture diagrams immediately after the problem scenario, and excludes slide presentations. The complete A2 disposition remains in an appendix so it does not delay the main architecture and implementation explanation.
+
+The later readiness revision adds P11/FR-03, the Ready state, a pure rules module, versioned checklists, current test evidence and a clearly labeled synthetic screenshot excerpt. It preserves the submitted baseline outside this working copy and does not record a new student read-through or stakeholder reply.

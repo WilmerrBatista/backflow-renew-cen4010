@@ -4,16 +4,18 @@ Backflow Renew is a local CEN4010 final-project prototype by Wilmer Batista. It 
 
 The implemented workflow is:
 
-`Notice draft -> human approval -> Reviewed -> Scheduled -> Tested -> Submitted -> Accepted -> Closed`
+`Notice draft -> human approval -> Reviewed -> Scheduled -> Ready -> Tested -> Submitted -> Accepted -> Closed`
 
 A failed test moves the job to `Needs retest`. A passing retest is required before submission. Every test attempt remains in the record. Utility submission and utility acceptance are separate events.
+
+This readiness revision is a review candidate. The earlier Canvas submission remains preserved while the revised report and stakeholder evidence are reviewed. It does not claim that every deferred A2 feature is now built.
 
 ## Start the prototype
 
 Requirements: Python 3.11 or later. The application server, database, and test suite use only Python's standard library. There are no pip or npm packages to install.
 
 ```powershell
-git clone https://github.com/WilmerrBatista/backflow-renew-cen4010.git
+git clone --branch readiness-review https://github.com/WilmerrBatista/backflow-renew-cen4010.git
 cd backflow-renew-cen4010
 python server.py --seed
 ```
@@ -55,7 +57,7 @@ If the model is absent, unavailable, or returns invalid JSON, the AI endpoint re
 1. Choose **Notice intake**, then **Load sample notice**.
 2. Choose **Suggest fields with AI**. Review the five candidates and their source quotes. Alternatively choose **Enter fields manually** and enter them from the source.
 3. Enter a reviewer name, confirm comparison with the source, and approve. A duplicate assembly ID and due date is rejected.
-4. Schedule a test. Record a failure, schedule a retest, and record a pass. The failed attempt remains visible.
+4. Schedule a tester and gauge. Open **Office checklists** and create a checklist for that utility if none exists. Record credential and calibration references with valid dates, complete the current checklist and confirm source review. Only a passing readiness check makes the job **Ready**. Record a failure, reschedule, repeat readiness and record a passing retest. Both attempts retain their own evidence.
 5. Record a utility submission receipt. Record a separate utility acceptance reference.
 6. Record an invoice reference, payment evidence, and a next due date later than the current due date. Close the renewal.
 7. Download the closeout summary and inspect the audit history. Reload the browser to verify persistence.
@@ -69,6 +71,7 @@ The implementation adapts the course's **Case and Workflow Intelligence** archit
 - `public/`: accessible browser UI, safe text rendering, filtering, intake and evidence forms.
 - `backflow/http.py`: bounded JSON API and static serving, loopback Host/origin checks.
 - `backflow/domain.py`: application service, workflow guards, SQLite persistence and append-only audit events.
+- `backflow/readiness.py`: pure date, identity, evidence and office-checklist rules.
 - `backflow/ai.py`: local model adapter and source-evidence validation.
 - `tests/`: domain, HTTP and model-output failure tests.
 - `docs/`: final report, UML source and rendered diagrams, traceability, validation and AI assistance record.
@@ -81,21 +84,21 @@ The UI has no direct database access. A model response cannot approve a notice o
 python -m unittest discover -s tests -v
 ```
 
-The automated suite runs without Ollama or network access. It uses test adapters for success and failure paths. Actual model extraction is evaluated separately in the recorded validation evidence. See `docs/validation.md` and `docs/validation-results.json` for the observed environment, outcomes and limits. Test counts and synthetic examples are not a production accuracy estimate or a stakeholder usability study.
+The automated suite runs without Ollama or network access. It uses test adapters for success and failure paths. Actual model extraction is evaluated separately in the recorded validation evidence. The current 35-test run is retained in `docs/readiness-validation-results.json`; the original 24-test record remains historical. See `docs/validation.md` for the observed environment, outcomes and limits. Test counts and synthetic examples are not a production accuracy estimate or a stakeholder usability study.
 
 ## Scope and limits
 
 This is a single-operator synthetic-data prototype that binds to loopback. Actor names are audit labels, not authenticated identities. Do not expose this server to a network or use real customer data.
 
-Implemented: plain-text notice intake, review and rejection, source-linked AI candidates, duplicate detection, persistent jobs, guarded state transitions, test/retest history, separate utility acceptance, billing and next-date evidence, version checks, audit trail, queue filters, and deterministic closeout summaries.
+Implemented: plain-text notice intake, review and rejection, source-linked AI candidates, duplicate detection, persistent jobs, guarded state transitions, test/retest history, separate utility acceptance, billing and next-date evidence, version checks, audit trail, queue filters, deterministic closeout summaries, recorded tester/gauge readiness, immutable office-checklist versions and change-triggered rechecks.
 
-Deferred from Assignment 2: production authentication and roles, tester credentials and gauge validity, readiness recalculation, report-file versioning, OCR/PDF ingestion, utility APIs, payment processing, automated reminders, multi-company tenancy, formal backup recovery, role enforcement, production monitoring and stakeholder evaluation. Dates, references and payment assertions require human verification. A record of a reference does not prove the external event occurred.
+Deferred from Assignment 2: production authentication and roles, external credential/calibration verification, report-file versioning, OCR/PDF ingestion, utility APIs, payment processing, automated reminders, multi-company tenancy, formal backup recovery, role enforcement, production monitoring and stakeholder evaluation. Dates, references and payment assertions require human verification. A record of a reference does not prove the external event occurred.
 
 The student must review the written report and running prototype and be able to explain the code and diagrams before submission. Most initial code, documentation, diagrams and agent-run tests were created with Codex assistance. See `docs/ai-assistance.md` for the contribution and review record.
 
 ## Project materials
 
-Revised December 5, 2026 against the supplied Assignment 1/2 reports, canonical architecture guide and grading criteria. The report now includes exact canonical-role views, all 20 original-requirement dispositions and a spreadsheet/configure/custom comparison. The application scope and original November 24 evidence remain unchanged.
+Revised December 5, 2026 against the supplied Assignment 1/2 reports, canonical architecture guide and grading criteria. The report now includes exact canonical-role views, all 20 original-requirement dispositions and a spreadsheet/configure/custom comparison. The readiness revision adds A2 FR-03 checks. The original November 24 evidence remains unchanged and is distinguished from the new December 5 tests and browser observations.
 
 - `docs/Backflow_Renew_Final_Report.pdf`: implemented solution design and validation evidence.
 - `docs/diagrams/`: editable PlantUML sources plus SVG and PNG exports.

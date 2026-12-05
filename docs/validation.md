@@ -4,7 +4,7 @@ Recorded on November 24, 2026. The retained JSON files contain the actual result
 
 ## Automated checks
 
-`python tests/run_validation.py` completed **24 tests with 24 passes, zero failures and zero errors**. Individual test names, outcomes, execution times and the runtime are retained in [validation-results.json](validation-results.json). Re-run that command to replace the evidence with results from the current environment.
+`python tests/run_validation.py` completed **24 tests with 24 passes, zero failures and zero errors**. Individual test names, outcomes, execution times and the runtime are retained in [validation-results.json](validation-results.json). This file is preserved. New runs default to `docs/validation-latest.json`; pass `--output` to keep a separately dated record.
 
 The suite covers the full approved-notice workflow through a passing test, submission, separate utility acceptance, payment and a later next renewal date. It also checks failed-test and retest history, duplicate renewals, stale versions, rejected notices, human-review confirmation, invalid dates, persistent data across repository reopening, explicit and idempotent sample seeding, and correction auditing. Chronology regressions verify that a retest cannot precede a recorded attempt and a test cannot precede its appointment. Rejected chronology changes leave the record, version, audit and attempt history unchanged. Future dates remain permitted for synthetic classroom simulation.
 
@@ -37,3 +37,11 @@ The first real integration attempt used the model's standard Ollama generation t
 The application records user-entered evidence references. It does not verify utility decisions, payment settlement, technician certification or gauge calibration against external systems. It does not implement production authentication, enterprise authorization, backups, tamper-resistant audit storage or an automated next-year renewal job. The server binds to loopback and should retain synthetic classroom data only. Source-quote validation can reject unsupported strings but cannot establish that a quoted statement is true or that the model chose the correct semantic field. Human review remains necessary.
 
 Browser interaction checks and screenshots are separate evidence and are described only when an operator actually retained those checks. The automated and model results above do not claim a student presentation, Canvas submission, instructor acceptance or production deployment.
+
+## December 5 readiness revision
+
+`python tests/run_validation.py --output docs/readiness-validation-results.json` passed **35 of 35 tests**, with zero failures/errors on Windows/Python 3.12.16. The record contains actual per-test results. The 11 added readiness/API checks cover missing/expired/reversed evidence, inclusive start/expiry boundaries, wrong tester/gauge, missing checklist items, appointment/tester/gauge/rule changes, stale writes, preserved completed-test snapshots, restart persistence and actual-test-date rejection without partial writes. The existing workflow fixtures now explicitly establish readiness.
+
+The agent-operated browser walkthrough used fictional Harbor Offices data: an expired credential blocked Ready; expiry-day validity passed; changing the appointment or checklist invalidated readiness; the failed attempt survived a new appointment/readiness review and passing retest. Separate submission and acceptance then led to paid Closed version 16, preserved after reload. See `readiness-browser-validation.json`, screenshots and the downloaded `readiness-example-closeout-summary.txt`. This is technical interaction evidence, not stakeholder feedback or a human usability study.
+
+The summary was later expanded to print each attempt's own credential/calibration references. The original browser download is retained unchanged; a separate `readiness-summary-expanded.txt` records the expanded output after restarting the revised server against the same synthetic data. `readiness-workflow-observed.json` retains the final raw API response. The AI adapter is unchanged; the earlier real-model records are not represented as new model tests.

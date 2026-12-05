@@ -1,0 +1,194 @@
+{
+  "recorded_at": "2026-12-05T22:14:49.129165+00:00",
+  "command": "python tests/run_validation.py --output docs/readiness-validation-results.json",
+  "python": "3.12.16",
+  "platform": "Windows",
+  "tests_run": 35,
+  "passed": 35,
+  "failures": 0,
+  "errors": 0,
+  "tests": [
+    {
+      "test": "test_readiness.ChecklistHTTPTests.test_checklist_api_versions_and_readiness_gate",
+      "outcome": "passed",
+      "elapsed_seconds": 0.5939
+    },
+    {
+      "test": "test_readiness.ReadinessTests.test_actual_service_date_is_rechecked_without_partial_write",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0349
+    },
+    {
+      "test": "test_readiness.ReadinessTests.test_bad_types_or_dates_leave_version_audit_and_history_unchanged",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0411
+    },
+    {
+      "test": "test_readiness.ReadinessTests.test_date_tester_and_gauge_changes_invalidate_ready",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0818
+    },
+    {
+      "test": "test_readiness.ReadinessTests.test_expired_or_missing_reference_and_unchecked_items_are_named",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0686
+    },
+    {
+      "test": "test_readiness.ReadinessTests.test_missing_evidence_cannot_make_ready_or_record_test",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0343
+    },
+    {
+      "test": "test_readiness.ReadinessTests.test_missing_utility_checklist_blocks_ready",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0367
+    },
+    {
+      "test": "test_readiness.ReadinessTests.test_new_checklist_rechecks_pending_jobs_preserves_old_version_and_conflicts",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0542
+    },
+    {
+      "test": "test_readiness.ReadinessTests.test_ready_and_test_keep_evidence_after_restart",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0446
+    },
+    {
+      "test": "test_readiness.ReadinessTests.test_rule_update_does_not_rewrite_completed_test_evidence",
+      "outcome": "passed",
+      "elapsed_seconds": 0.047
+    },
+    {
+      "test": "test_readiness.ReadinessTests.test_validity_before_on_after_expiry_and_before_start",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0296
+    },
+    {
+      "test": "test_workflow.AITests.test_grounded_fields_retained_unsupported_value_removed",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0001
+    },
+    {
+      "test": "test_workflow.AITests.test_invalid_schema_and_field_types",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0001
+    },
+    {
+      "test": "test_workflow.AITests.test_malformed_or_truncated_generation_reports_failure",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0007
+    },
+    {
+      "test": "test_workflow.AITests.test_model_response_cannot_select_workflow_action",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0
+    },
+    {
+      "test": "test_workflow.AITests.test_unavailable_model_reports_explicit_failure",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0001
+    },
+    {
+      "test": "test_workflow.HTTPTests.test_api_read_and_static_headers",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0294
+    },
+    {
+      "test": "test_workflow.HTTPTests.test_cross_origin_mutation_rejected",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0014
+    },
+    {
+      "test": "test_workflow.HTTPTests.test_host_header_rejected",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0009
+    },
+    {
+      "test": "test_workflow.HTTPTests.test_invalid_json_and_content_type",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0018
+    },
+    {
+      "test": "test_workflow.HTTPTests.test_oversized_input_rejected",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0013
+    },
+    {
+      "test": "test_workflow.HTTPTests.test_traversal_and_api_unknown_fail",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0024
+    },
+    {
+      "test": "test_workflow.WorkflowTests.test_close_requires_payment_and_later_renewal_date",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0468
+    },
+    {
+      "test": "test_workflow.WorkflowTests.test_complete_workflow_persists_audited_evidence",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0533
+    },
+    {
+      "test": "test_workflow.WorkflowTests.test_duplicate_renewal_does_not_consume_pending_draft",
+      "outcome": "passed",
+      "elapsed_seconds": 0.03
+    },
+    {
+      "test": "test_workflow.WorkflowTests.test_failed_test_cannot_submit_and_retest_history_survives",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0507
+    },
+    {
+      "test": "test_workflow.WorkflowTests.test_human_review_required_and_corrections_recorded",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0232
+    },
+    {
+      "test": "test_workflow.WorkflowTests.test_invalid_date_rejected_without_creating_job",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0198
+    },
+    {
+      "test": "test_workflow.WorkflowTests.test_recorded_test_cannot_precede_appointment_or_change_history",
+      "outcome": "passed",
+      "elapsed_seconds": 0.035
+    },
+    {
+      "test": "test_workflow.WorkflowTests.test_reject_records_reason_and_blocks_later_approval",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0248
+    },
+    {
+      "test": "test_workflow.WorkflowTests.test_retest_cannot_precede_failed_attempt_or_change_history",
+      "outcome": "passed",
+      "elapsed_seconds": 0.044
+    },
+    {
+      "test": "test_workflow.WorkflowTests.test_seed_is_opt_in_and_idempotent",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0707
+    },
+    {
+      "test": "test_workflow.WorkflowTests.test_stale_version_does_not_change_or_append_audit",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0301
+    },
+    {
+      "test": "test_workflow.WorkflowTests.test_submission_is_distinct_from_acceptance_and_cannot_close",
+      "outcome": "passed",
+      "elapsed_seconds": 0.0437
+    },
+    {
+      "test": "test_workflow.WorkflowTests.test_text_limits_and_control_characters",
+      "outcome": "passed",
+      "elapsed_seconds": 0.018
+    }
+  ],
+  "scope": "Automated workflow, readiness, persistence, HTTP and AI-output validation tests. AI generation is mocked in automated AI tests.",
+  "separate_real_model_evidence": "docs/ai-evaluation.json",
+  "limitations": [
+    "No external utility, payment, tester credential, gauge calibration or production identity integration.",
+    "Automated checks do not establish regulatory compliance or production readiness.",
+    "Browser interaction checks, if retained, are separately documented."
+  ]
+}

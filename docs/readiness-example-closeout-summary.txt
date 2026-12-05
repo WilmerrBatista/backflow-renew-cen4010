@@ -1,0 +1,23 @@
+Backflow Renew closeout summary
+Synthetic-data educational prototype
+Property: Harbor Offices Demo
+Address: 400 Sample Avenue, Demo City, FL
+Utility: Demo Water Authority
+Assembly: SYN-B200
+Current due date: 2026-12-01
+Status: Closed
+Notice reviewed by: Demo reviewer
+Test attempts: 2
+Recorded readiness: Criteria met
+Office checklist version: 2
+Tester credential: SYN-UI-CREDENTIAL-02, valid 2026-11-27 through 2026-12-31
+Gauge calibration: SYN-UI-CALIBRATION, valid 2026-01-01 through 2026-12-31
+Test 2026-11-26: fail, report SYN-UI-FAILED-TEST
+Test 2026-12-01: pass, report SYN-UI-PASSING-RETEST
+Submission receipt: SYN-UI-SUBMISSION
+Utility acceptance: SYN-UI-ACCEPTANCE
+Invoice: SYN-UI-INVOICE
+Next due date: 2027-12-01
+Payment recorded: Yes
+Outstanding: None in prototype workflow
+Recorded references are user-entered evidence. No external utility, tester credential or payment system verification occurs.

@@ -78,9 +78,14 @@ def make_handler(service, ai, public_directory):
                     return self._json({"jobs": service.list_jobs()})
                 if path == "/api/notices":
                     return self._json({"drafts": service.list_drafts()})
+                if path == "/api/checklists":
+                    return self._json({"checklists": service.list_checklists()})
                 match = re.fullmatch(r"/api/jobs/([a-f0-9]{32})(/summary)?", path)
                 if match:
-                    return self._json(service.summary(match[1]) if match[2] else {"job": service.get_job(match[1])})
+                    if match[2]:
+                        return self._json(service.summary(match[1]))
+                    job = service.get_job(match[1])
+                    return self._json({"job": job, "checklist": service.get_checklist(job["utility"])})
                 if path.startswith("/api/"):
                     raise APIError(404, "NOT_FOUND", "API endpoint was not found.")
                 # Canonical path stays within public/. No directory listing, source, DB or symlink escapes.
@@ -97,6 +102,8 @@ def make_handler(service, ai, public_directory):
             try:
                 body = self._body()
                 path = urllib.parse.urlsplit(self.path).path
+                if path == "/api/checklists":
+                    return self._json(service.create_checklist(body), 201)
                 if path == "/api/notices/extract":
                     return self._json({"draft": service.create_draft(body, ai.extract(body))}, 201)
                 if path == "/api/notices/manual":

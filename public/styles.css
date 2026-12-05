@@ -2,3 +2,5 @@
 
 .small-note{font-size:12px;margin-top:16px}.top-space{margin-top:22px}.summary-note{font-size:12px;margin-top:12px}.tiny{font-size:12px}.small{font-size:13px}
 .table-wrap table{min-width:700px}.badge,.form-group label,.stat-label,.button,.checkline{font-size:14px}td{font-size:14px}.text-button{font-size:13px}
+
+.badge.ready{background:#e3f3ee;color:#17634e}.appointment-edit{margin-left:10px}.wide-dialog{width:650px;max-height:calc(100vh - 40px);overflow:auto}.wide-dialog fieldset{border:1px solid var(--line);padding:16px;margin:16px 0}.wide-dialog legend{font-weight:600;padding:0 6px}.checklist-version{margin:24px 0;padding-bottom:24px;border-bottom:1px solid var(--line)}.readiness-blockers li{margin-bottom:6px}

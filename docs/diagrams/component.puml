@@ -12,10 +12,11 @@ package "Python application on 127.0.0.1" {
   component "HTTP\ncontroller" as HTTP
   component "Notice intake\nand review" as Intake
   component "Workflow\nservice" as Workflow
+  component "Recorded readiness\nrules (pure)" as Readiness
   component "Closeout\nsummary" as Summary
   component "Ollama\nadapter" as Adapter
 }
-database "SQLite\ndrafts, jobs, audit" as DB
+database "SQLite\ndrafts, jobs, audit,\nchecklist versions" as DB
 component "Ollama\nlocal language model" as Model <<external>>
 Person --> UI : acts
 UI --> API : requests
@@ -27,5 +28,6 @@ Intake ..> Adapter : candidates
 Adapter ..> Model : loopback JSON
 Intake ..> DB : source + draft
 Workflow ..> DB : state + audit
+Workflow ..> Readiness : evaluate evidence
 Summary ..> DB : records
 @enduml

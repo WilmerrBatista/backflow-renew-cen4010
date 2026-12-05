@@ -1,0 +1,108 @@
+{
+  "recorded_at": "2026-12-05T22:10:34.606Z",
+  "scope": "Agent-operated browser acceptance checks using synthetic records; not stakeholder feedback or a human usability study.",
+  "app_url": "http://127.0.0.1:8768",
+  "job_id": "20a9d7c02b284410be0bd166f3f6263a",
+  "observations": [
+    {
+      "step": "Expired credential",
+      "observed_status": "Scheduled",
+      "blocker": "Tester credential is not valid on 2026-11-26.",
+      "observed_at": "2026-12-05T22:04:18.481Z"
+    },
+    {
+      "step": "Credential valid through appointment day",
+      "observed_status": "Ready",
+      "version": 4,
+      "observed_at": "2026-12-05T22:04:48.651Z"
+    },
+    {
+      "step": "Appointment changed after expiry",
+      "observed_status": "Scheduled",
+      "version": 5,
+      "blocker": "Tester credential is not valid on 2026-11-27.",
+      "observed_at": "2026-12-05T22:05:04.189Z"
+    },
+    {
+      "step": "Published office checklist version 2",
+      "rechecked_pending_jobs": 1,
+      "retained_versions": [
+        2,
+        1
+      ],
+      "observed_at": "2026-12-05T22:06:09.070Z"
+    },
+    {
+      "step": "Checklist change rechecked an already Ready job",
+      "observed_status": "Scheduled",
+      "version": 8,
+      "checklist_version": 2,
+      "blocker": "Review the current office checklist, version 2.",
+      "observed_at": "2026-12-05T22:06:30.371Z"
+    },
+    {
+      "step": "Current checklist reviewed",
+      "observed_status": "Ready",
+      "version": 9,
+      "checklist_version": 2,
+      "observed_at": "2026-12-05T22:06:45.420Z"
+    },
+    {
+      "step": "Failed test retained with readiness evidence",
+      "observed_status": "Needs retest",
+      "version": 10,
+      "report_reference": "SYN-UI-FAILED-TEST",
+      "observed_at": "2026-12-05T22:07:03.643Z"
+    },
+    {
+      "step": "Retest requires new readiness",
+      "observed_status": "Scheduled",
+      "version": 11,
+      "blocker": "Tester credential is not valid on 2026-12-01.",
+      "prior_failed_attempt_retained": true,
+      "observed_at": "2026-12-05T22:07:20.773Z"
+    },
+    {
+      "step": "Passing retest preserves the failed attempt",
+      "observed_status": "Tested",
+      "version": 13,
+      "attempts": [
+        "SYN-UI-FAILED-TEST",
+        "SYN-UI-PASSING-RETEST"
+      ],
+      "observed_at": "2026-12-05T22:07:48.451Z"
+    },
+    {
+      "step": "Utility submission is not acceptance",
+      "observed_status": "Submitted",
+      "version": 14,
+      "next_action": "Record utility acceptance",
+      "observed_at": "2026-12-05T22:08:13.318Z"
+    },
+    {
+      "step": "Extended workflow closed",
+      "observed_status": "Closed",
+      "version": 16,
+      "attempts": [
+        "SYN-UI-FAILED-TEST",
+        "SYN-UI-PASSING-RETEST"
+      ],
+      "payment_recorded": true,
+      "next_due_date": "2027-12-01",
+      "observed_at": "2026-12-05T22:09:07.343Z"
+    },
+    {
+      "step": "Reload persistence",
+      "observed_status": "Closed",
+      "version": 16,
+      "both_attempts_visible": true,
+      "observed_at": "2026-12-05T22:09:13.103Z"
+    }
+  ],
+  "downloaded_summary": "readiness-example-closeout-summary.txt",
+  "screenshots": [
+    "screenshots/readiness-expired.jpg",
+    "screenshots/checklist-versions.jpg",
+    "screenshots/readiness-closeout.jpg"
+  ]
+}

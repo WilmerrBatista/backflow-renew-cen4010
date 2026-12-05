@@ -15,7 +15,7 @@ top to bottom direction
 rectangle "Case Trigger\nText notice / manual entry" as trigger #E4F1E8
 rectangle "Case Intake Service\nIMPLEMENTED: reviewed job creation" as intake #E4F1E8
 rectangle "Case Record + State Store\nPARTIAL: SQLite state and history\nNo owned-task / full registry model" as store #FFF0CD
-rectangle "Workflow Orchestrator\nPARTIAL: fixed transition guards\nNo GenAI candidate next steps" as rules #FFF0CD
+rectangle "Workflow Orchestrator\nPARTIAL: readiness + state guards\nNo GenAI candidate next steps" as rules #FFF0CD
 rectangle "Task + Queue Service\nPARTIAL: queue and action forms\nNo assigned task records" as queue #FFF0CD
 rectangle "Completed Case / Escalation\nPARTIAL: strict paid closeout\nNo automatic escalation" as done #FFF0CD
 rectangle "Deadline + SLA Monitor\nDEFERRED: no scheduled monitor\nDue dates are displayed only" as monitor #ECEFF3

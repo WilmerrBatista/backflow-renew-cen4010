@@ -20,6 +20,9 @@ class WorkflowTests(unittest.TestCase):
         self.notice = {"text": "Property: Demo Court\nAddress: 10 Example Road\nUtility: Demo Water\nAssembly: SYN-77\nDue: 2026-12-15", "filename": "sample.txt"}
         self.values = dict(reviewed=True, property_name="Demo Court", address="10 Example Road",
             utility="Demo Water", assembly_id="SYN-77", due_date="2026-12-15", reviewer="Office reviewer")
+        self.service.create_checklist({"utility": "Demo Water", "expected_version": 0,
+            "actor": "Demo office", "reference": "SYN-CHECKLIST", "reason": "Synthetic test fixture",
+            "items": [{"id": "identity", "label": "Assembly identity checked"}]})
 
     def tearDown(self):
         self.temp.cleanup()
@@ -29,12 +32,22 @@ class WorkflowTests(unittest.TestCase):
         return self.service.approve(draft["id"], self.values)[0]
 
     def move(self, job, action, **values):
+        if action == "schedule":
+            values.setdefault("gauge_id", "SYN-G1")
         return self.service.transition(job["id"], dict(version=job["version"], action=action,
             actor="Demo actor", **values))
+
+    def ready(self, job):
+        return self.move(job, "check_readiness", reviewed=True, checklist_version=1, checked_items=["identity"],
+            credential={"technician": job["technician"], "reference": "SYN-CREDENTIAL",
+                        "valid_from": "2026-01-01", "valid_to": "2027-12-31"},
+            calibration={"gauge_id": job["gauge_id"], "reference": "SYN-CALIBRATION",
+                         "valid_from": "2026-01-01", "valid_to": "2027-12-31"})
 
     def passing_job(self):
         job = self.approve()
         job = self.move(job, "schedule", scheduled_date="2026-12-01", technician="Demo tester")
+        job = self.ready(job)
         return self.move(job, "record_test", tested_date="2026-12-01", result="pass", report_reference="SYN-TEST-1")
 
     def assert_code(self, code, fn):
@@ -49,8 +62,8 @@ class WorkflowTests(unittest.TestCase):
         job = self.move(job, "close", invoice_reference="SYN-INVOICE-1", paid=True, next_due_date="2027-12-15")
         reopened = RenewalService(self.path).get_job(job["id"])
         self.assertEqual("Closed", reopened["status"])
-        self.assertEqual(6, reopened["version"])
-        self.assertEqual(6, len(reopened["audit"]))
+        self.assertEqual(7, reopened["version"])
+        self.assertEqual(7, len(reopened["audit"]))
         self.assertEqual("SYN-ACCEPT-1", reopened["acceptance_reference"])
         self.assertEqual([], self.service.summary(job["id"])["outstanding"])
         self.assertIn("Payment recorded: Yes", self.service.summary(job["id"])["summary_text"])
@@ -82,16 +95,19 @@ class WorkflowTests(unittest.TestCase):
     def test_failed_test_cannot_submit_and_retest_history_survives(self):
         job = self.approve()
         job = self.move(job, "schedule", scheduled_date="2026-12-01", technician="Demo tester")
+        job = self.ready(job)
         job = self.move(job, "record_test", tested_date="2026-12-01", result="fail", report_reference="SYN-FAIL-1")
         self.assertEqual("Needs retest", job["status"])
         self.assert_code("INVALID_TRANSITION", lambda: self.move(job, "submit", utility_receipt="BAD"))
         job = self.move(job, "schedule", scheduled_date="2026-12-03", technician="Demo tester")
+        job = self.ready(job)
         job = self.move(job, "record_test", tested_date="2026-12-03", result="pass", report_reference="SYN-PASS-2")
         self.assertEqual(["fail", "pass"], [a["result"] for a in job["test_attempts"]])
 
     def test_retest_cannot_precede_failed_attempt_or_change_history(self):
         job = self.approve()
         job = self.move(job, "schedule", scheduled_date="2026-12-10", technician="Demo tester")
+        job = self.ready(job)
         job = self.move(job, "record_test", tested_date="2026-12-10", result="fail", report_reference="SYN-FAIL-1")
         self.assert_code("VALIDATION_ERROR", lambda: self.move(job, "schedule",
             scheduled_date="2026-12-01", technician="Different tester"))
@@ -107,11 +123,12 @@ class WorkflowTests(unittest.TestCase):
     def test_recorded_test_cannot_precede_appointment_or_change_history(self):
         job = self.approve()
         job = self.move(job, "schedule", scheduled_date="2026-12-10", technician="Demo tester")
+        job = self.ready(job)
         self.assert_code("VALIDATION_ERROR", lambda: self.move(job, "record_test",
             tested_date="2026-12-09", result="pass", report_reference="SYN-INVALID-TEST"))
         current = self.service.get_job(job["id"])
         self.assertEqual(job, current)
-        self.assertEqual("Scheduled", current["status"])
+        self.assertEqual("Ready", current["status"])
         self.assertEqual(job["version"], current["version"])
         self.assertEqual(job["audit"], current["audit"])
         self.assertEqual([], current["test_attempts"])

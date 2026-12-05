@@ -4,9 +4,9 @@ This repository implements a single-operator local classroom prototype. It follo
 
 ## Scope revision
 
-The earlier Assignment 2 design described a wider business system. The final slice keeps the core notice-to-closeout path and its evidence controls. It deliberately defers a customer/property registry, authenticated staff roles, tester credential/gauge readiness, PDF/image OCR, report correction versions, automated reminders, owned exception tasks, unpaid/nonbillable closeout, closed-job reopening, accounting metrics and business integrations. It does not claim all original FR-01 through FR-10 and NFR-01 through NFR-10 passed.
+The earlier Assignment 2 design described a wider business system. The final slice keeps the core notice-to-closeout path and its evidence controls. It deliberately defers a customer/property registry, authenticated staff roles, PDF/image OCR, report correction versions, automated reminders, owned exception tasks, unpaid/nonbillable closeout, closed-job reopening, accounting metrics and business integrations. It does not claim all original FR-01 through FR-10 and NFR-01 through NFR-10 passed.
 
-The first operational state is **Reviewed**. There is no state named Ready, because this version does not establish tester or gauge readiness. Submission, acceptance and payment remain distinct milestones.
+The first operational state is **Reviewed**. After scheduling, **Ready** means the recorded tester credential, gauge calibration, service date and current office checklist pass deterministic checks and source-review confirmation. It does not mean an issuer verified those documents. Submission, acceptance and payment remain distinct milestones.
 
 ## Course canonical architecture
 
@@ -15,7 +15,7 @@ The primary pattern is **Architecture 6 Case and Workflow Intelligence** from th
 | Canonical responsibility | Prototype implementation | Limit |
 | --- | --- | --- |
 | Case Intake Service | Pending notice draft and approved job creation | Text notices only |
-| Case Record + State Store | SQLite drafts, jobs and events | One company, local storage |
+| Case Record + State Store | SQLite drafts, jobs, events and versioned checklists | One company, local storage |
 | Workflow Orchestrator | Guarded transition commands in RenewalService | Rules determine permitted actions; no GenAI next-step engine |
 | Task + Queue Service | Browser queue and action forms | No independent owned task records |
 | Deadline + SLA Monitor | Due-date display and computed indicators | No scheduled monitor, alerts or SLA escalation |
@@ -46,6 +46,7 @@ One Python process serves the browser and JSON HTTP API. One SQLite database ret
 | `server.py` | Command-line entry point, database location, optional synthetic seed, loopback server |
 | `backflow/http.py` | API routing, JSON boundaries, host/origin/path controls, static content and response headers |
 | `backflow/domain.py` | Notice decisions, uniqueness, workflow guards, transactions, history and summary |
+| `backflow/readiness.py` | Pure recorded-evidence rules; inclusive validity dates, selected tester/gauge and current checklist |
 | `backflow/ai.py` | Ollama availability, extraction schema/prompt and source-excerpt validation |
 | `public/` | Browser workbench, forms, queue, evidence review and summary download |
 | `tests/` | Isolated domain/HTTP/model-response tests and separate real-model evaluation script |
@@ -78,7 +79,7 @@ The custom slice makes the source-review boundary, distinct submission/acceptanc
 7. This slice closes only accepted jobs with an invoice reference, recorded payment and a next due date later than the current due date.
 8. State and its audit event commit in the same SQLite transaction. Actor labels are not authenticated identities.
 9. The model can propose five fields only. Unsupported text evidence is removed. The model cannot call workflow actions.
-10. A summary lists stored evidence and outstanding steps. It does not validate an external utility or payment record.
+10. A summary lists stored evidence, per-attempt readiness references and outstanding steps. It does not validate an external utility or payment record.
 
 ## Model boundary
 
@@ -91,3 +92,11 @@ Manual intake is an explicitly labeled alternative when Ollama is missing, unava
 The HTTP server binds to `127.0.0.1`. Host and origin checks, bounded JSON input, static path confinement, parameterized SQL and a restrictive content-security policy reduce accidental local exposure. They do not establish production security. No sign-in or staff permission model exists, so this version must not be exposed as a shared business service or use live customer records.
 
 Before a real pilot, confirm stakeholder needs and existing tools, then add identity/roles, readiness policies, correction handling, retention/access controls, backup restore validation and representative user/notice evaluation.
+
+## Readiness revision: A2 FR-03
+
+`backflow/readiness.py` has no database or model calls. It returns named blockers from the supplied appointment, recorded document identities/references/validity dates and current office checklist. Validity start and expiry dates are inclusive. `RenewalService` captures that result, evidence, actor and time in the job transaction.
+
+Scheduling or changing the date, tester or gauge requires a fresh review. Publishing a new checklist version atomically rechecks Scheduled/Ready jobs for that utility and returns them to Scheduled. Older checklist versions and completed test snapshots remain unchanged. Recording a test re-evaluates readiness on the actual test date; expired evidence rejects the command without a partial write. A retest needs a new appointment and readiness review.
+
+The `checklists` table has an immutable `(utility_key, version)` key. Checklist publication uses the expected current version; stale publication and stale job commands return HTTP 409. The local UI exposes the current list and retained versions. These office-entered rules and references are not official utility rules, issuer verification or authenticated permissions.
